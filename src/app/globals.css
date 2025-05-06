@@ -1,26 +1,134 @@
+@import url("https://use.typekit.net/hbj0rro.css");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --border: 220 14% 90%;
+  --border-foreground: 220 14% 40%;
+  --background: 0 0% 100%;
+  --foreground: 220 13% 10%;
+  --primary: 223 100% 50%;
+  --primary-foreground: 0 0% 100%;
+  --destructive: 0 100% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --muted: 210 20% 90%;
+  --muted-foreground: 210 10% 40%;
+
+  --text-headre-1: 2rem;
+  --text-headre-2: 1.5rem;
+  --text-headre-3: 1.17rem;
+  --text-headre-4: 1rem;
+  --text-headre-5: 0.83rem;
+  --text-headre-6: 0.67rem;
+
+  --font-weight-headre-1: 700;
+  --font-weight-headre-2: 600;
+  --font-weight-headre-3: 500;
+  --font-weight-headre-4: 500;
+  --font-weight-headre-5: 400;
+  --font-weight-headre-6: 400;
+
+  --spacing-headre-1: 1.25;
+  --spacing-headre-2: 1.25;
+  --spacing-headre-3: 1.25;
+  --spacing-headre-4: 1.5;
+  --spacing-headre-5: 1.5;
+  --spacing-headre-6: 1.5;
+
+  --font-display: "alfabet", "sans-serif";
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-foreground: hsl(var(--foreground));
+  --color-background: hsl(var(--background));
+  --color-border: hsl(var(--border));
+  --color-border-foreground: hsl(var(--border-foreground));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: inherit;
+  line-height: inherit;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-display), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* Responsive Typography (ใช้ Tailwind @apply ทำ) */
+h1 {
+  @apply text-3xl sm:text-4xl md:text-5xl font-bold leading-tight;
+}
+
+h2 {
+  @apply text-2xl sm:text-3xl md:text-4xl font-semibold leading-snug;
+}
+
+h3 {
+  @apply text-xl sm:text-2xl md:text-3xl font-medium leading-snug;
+}
+
+h4 {
+  @apply text-lg sm:text-xl md:text-2xl font-medium leading-snug;
+}
+
+h5 {
+  @apply text-base sm:text-lg md:text-xl font-normal leading-snug;
+}
+
+h6 {
+  @apply text-sm sm:text-base md:text-lg font-normal leading-snug;
+}
+
+p {
+  @apply text-xs sm:text-sm md:text-base font-normal leading-snug;
+}
+
+/* Container Layout */
+.container {
+  @apply max-w-7xl w-full mx-auto py-16 px-4 md:px-12;
+}
+
+.swiper-custom {
+  @apply [&_.swiper-button-prev]:w-8 
+  [&_.swiper-button-prev]:h-8
+  [&_.swiper-button-prev]:top-[calc(50%_-_16px)]
+  [&_.swiper-button-prev:after]:text-[32px]
+  [&_.swiper-button-next]:w-8
+  [&_.swiper-button-next]:h-8
+  [&_.swiper-button-next]:top-[calc(50%_-_16px)]
+  [&_.swiper-button-next:after]:text-[32px]
+  [&_.swiper-pagination-bullet]:bg-white
+  [&_.swiper-pagination-bullet-active]:!bg-white
+  [&_.swiper-pagination-bullet-active]:!w-8
+  [&_.swiper-pagination-bullet-active]:!rounded-lg
+  [&_.swiper-pagination]:bg-black/40
+  [&_.swiper-pagination]:!w-auto
+  [&_.swiper-pagination]:px-3
+  [&_.swiper-pagination]:py-1
+  [&_.swiper-pagination]:!left-1/2
+  [&_.swiper-pagination]:!-translate-x-1/2
+  [&_.swiper-pagination]:rounded-full
+  relative;
 }
