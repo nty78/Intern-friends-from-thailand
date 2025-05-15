@@ -18,8 +18,6 @@ const HeaderSections: React.FC<HeaderSectionsProps> = ({ config, urls }) => {
   return (
     <div className="relative w-full overflow-hidden">
       <SwiperComponent
-        prevElclassName={"swiper-button-prev"}
-        nextElclassName={"swiper-button-next"}
         slides={urls.map((data, i) => (
           <div key={i} className="relative w-full aspect-[16/9] max-h-[700px]">
             <img src={data.url} alt={data.title} className="object-cover w-full h-full" loading="lazy" />

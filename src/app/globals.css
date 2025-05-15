@@ -34,7 +34,7 @@
   --spacing-headre-5: 1.5;
   --spacing-headre-6: 1.5;
 
-  --font-display: "alfabet", "sans-serif";
+  --font-display: "alfabet";
 }
 
 @theme {
@@ -63,17 +63,6 @@ h6 {
 
 body {
   font-family: var(--font-display), sans-serif;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-display), sans-serif;
-  font-weight: inherit;
-  line-height: inherit;
 }
 
 /* Responsive Typography (ใช้ Tailwind @apply ทำ) */
@@ -131,4 +120,35 @@ p {
   [&_.swiper-pagination]:!-translate-x-1/2
   [&_.swiper-pagination]:rounded-full
   relative;
+}
+
+.swiper-chip {
+  @apply w-full
+  max-w-dvw
+  lg:max-w-3xl
+  xl:max-w-4xl
+  2xl:max-w-4xl
+  [&_.swiper-button-prev]:!text-black
+  [&_.swiper-button-next]:!text-black
+  [&>.swiper-wrapper]:max-w-40
+  [&_.swiper-button-prev]:!w-4
+  [&_.swiper-button-prev]:!h-4
+  [&_.swiper-button-prev:after]:!text-base
+  [&_.swiper-button-next]:!w-4
+  [&_.swiper-button-next]:!h-4
+  [&_.swiper-button-next:after]:!text-base
+  [&_.swiper-button-prev]:!top-[calc(50%_-_-14px)]
+  [&_.swiper-button-next]:!top-[calc(50%_-_-14px)]
+  after:content-['']
+  /* after:absolute */
+  border-r
+  border-gray-300
+  after:top-0
+  after:bottom-0
+  after:right-0
+  after:w-11
+  after:h-11
+  after:bg-white
+  after:z-[1]
+  [&_.swiper-slide]:!w-fit;
 }
