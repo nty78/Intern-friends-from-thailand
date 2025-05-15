@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Icons from "./Icons";
 import { ChevronDownIcon } from "@heroicons/react/24/solid";
 
@@ -84,11 +84,6 @@ const Footer = () => {
   ];
 
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [hasMounted, setHasMounted] = useState(false);
-
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
 
   const toggleIndex = (index: number) => {
     setOpenIndex((prev) => (prev === index ? null : index));
@@ -153,9 +148,7 @@ const Footer = () => {
                   className="flex justify-between items-center w-full px-4 py-2 text-left text-sm font-medium focus:outline-none">
                   {menu.head}
                   <ChevronDownIcon
-                    className={`w-5 h-5 text-white transition-transform ${
-                      hasMounted && openIndex === index ? "rotate-180" : ""
-                    }`}
+                    className={`w-5 h-5 text-white transition-transform ${openIndex === index ? "rotate-180" : ""}`}
                   />
                 </button>
                 <div

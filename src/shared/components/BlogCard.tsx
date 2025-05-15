@@ -1,5 +1,4 @@
 "use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -38,8 +37,8 @@ const BlogCard: React.FC<BlogCardProps> = ({ imageUrl, category, title, date, cl
         </div>
       </div>
       <div className="py-2">
-        <p className="text-base font-bold mb-2">{title}</p>
-        <p className="text-xs text-gray-500">{date}</p>
+        <p className="!text-sm md:!text-base lg:!text-lg !font-bold mb-2 line-clamp-2">{title}</p>
+        <p className="!text-xs md:!text-sm text-gray-500">{date}</p>
       </div>
     </Link>
   );

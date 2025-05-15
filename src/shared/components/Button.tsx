@@ -15,7 +15,7 @@ interface ButtonProps {
 }
 
 const baseClasses =
-  "ring-1 font-semibold focus:outline-none cursor-pointer flex items-center justify-center hover:ring-1 hover:ring-offset-1 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 transition ";
+  "space-x-2 ring-1 font-semibold focus:outline-none cursor-pointer flex items-center justify-center hover:ring-1 hover:ring-offset-1 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 transition ";
 
 const impactClasses: Record<NonNullable<ButtonProps["tone"]>, Record<NonNullable<ButtonProps["impact"]>, string>> = {
   primary: {

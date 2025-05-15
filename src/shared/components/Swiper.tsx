@@ -11,18 +11,9 @@ type SwiperComponentProps = {
   config?: SwiperOptions;
   slides?: React.ReactNode[];
   load?: boolean;
-  prevElclassName?: string;
-  nextElclassName?: string;
 };
 
-function SwiperComponent({
-  className = "",
-  config = {},
-  slides = [],
-  load = false,
-  prevElclassName = "",
-  nextElclassName = "",
-}: SwiperComponentProps) {
+function SwiperComponent({ className = "", config = {}, slides = [], load = false }: SwiperComponentProps) {
   return (
     <div className={`${className} swiper-custom`}>
       <Swiper {...config}>
@@ -33,8 +24,6 @@ function SwiperComponent({
           </SwiperSlide>
         ))}
       </Swiper>
-      {/* <div className={`${nextElclassName} swiper-button-next`}></div>
-      <div className={`${prevElclassName} swiper-button-prev`}></div> */}
     </div>
   );
 }

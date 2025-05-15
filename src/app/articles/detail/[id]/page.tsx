@@ -1,12 +1,22 @@
+import { ChevronRightIcon, ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import Banner from "@/shared/components/Banner";
 import Button from "@/shared/components/Button";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import { Metadata } from "next";
 
 interface PageProps {
   params: {
     id: string;
+  };
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  let { id } = await params;
+  return {
+    title: `Article ${id}`,
+    description: "Explaining every wellness buzzword from the show.",
   };
 }
 
@@ -70,33 +80,6 @@ async function page({ params }: PageProps) {
       link: "#",
     },
   ];
-  const icon: React.ReactNode = (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      version="1.1"
-      xmlnsXlink="http://www.w3.org/1999/xlink"
-      width="40"
-      height="40"
-      x="0"
-      y="0"
-      viewBox="0 0 24 24"
-      xmlSpace="preserve">
-      <g transform="matrix(9.184850993605151e-17,-1.5000000000000007,1.5000000000000007,9.184850993605151e-17,-5.8404245376586985,29.203780889511105)">
-        <g fill="#000">
-          <path
-            d="M7.146 7.146a.75.75 0 0 1 1.061 0l8.5 8.5a.75.75 0 1 1-1.06 1.061l-8.5-8.5a.75.75 0 0 1 0-1.06z"
-            fill="#ffffff"
-            opacity="1"
-            data-original="#000000"></path>
-          <path
-            d="M16.177 6.427a.75.75 0 0 1 .75.75v9a.75.75 0 0 1-.75.75h-9a.75.75 0 0 1 0-1.5h8.25v-8.25a.75.75 0 0 1 .75-.75z"
-            fill="#ffffff"
-            opacity="1"
-            data-original="#000000"></path>
-        </g>
-      </g>
-    </svg>
-  );
 
   return (
     <>
@@ -120,9 +103,15 @@ async function page({ params }: PageProps) {
       </div>
       <div className="container lg:flex lg:space-x-10">
         <div className="grow">
-          <p className="text-sm font-light mb-2">Article / Detail ID: {id}</p>
-          <p className="text-sm font-light text-black/50 ">March 11, 2025</p>
-          <p className="py-16 text-lg leading-relaxed">
+          <p className="flex items-center text-sm font-light mb-4">
+            <Link href={"/articles"}>Article</Link>
+            <span className="mx-1">
+              <ChevronRightIcon className="w-4 h-4" />
+            </span>
+            <span className="text-primary">{`White Lotus Season ${id}`}</span>
+          </p>
+          <p className="!text-sm !font-light text-black/50 ">March 11, 2025</p>
+          <p className="py-16 !text-lg leading-relaxed">
             Well, well, well – we’ve checked into The White Lotus season three and found ourselves at a
             full-blown wellness resort. The previous two properties on Maui and Sicily had spas, sure, but
             this Thailand outpost takes it to another level with health mentors, personalised regimens, and digital
@@ -144,12 +133,12 @@ async function page({ params }: PageProps) {
               className="object-cover"
             />
           </div>
-          <p className="text-base font-light">
+          <p className="!text-base !font-light">
             The Ratliff progeny look on in disbelief as Pam informs them of their villa's lack of Wi-Fi Fabio Lovino/HBO
           </p>
           <div className="py-16">
             <h2 className="mb-4">Digital detox</h2>
-            <p className="text-lg leading-relaxed">
+            <p className="!text-lg !leading-relaxed">
               When Lochlan Ratliff (Sam Nivola), the youngest member of the wealthy North Carolina Ratliff clan, asks
               health mentor Pam (Morgana O'Reilly) for the wifi password, she responds, “The hotel is a digital detox
               area – focus on being present, and each other, and self-care,” before adding in response to near-unanimous
@@ -170,7 +159,7 @@ async function page({ params }: PageProps) {
           </div>
           <div className="pb-16">
             <h2 className="mb-4">Personalised wellness regimens</h2>
-            <p className="text-lg leading-relaxed">
+            <p className="!text-lg !leading-relaxed">
               Immediately after the detox exchange, Pam segues into her spiel about how the Ratliffs won’t even have
               time to be bored on account of the busy schedule they’ll have “based on [their] own personal goals” and a
               biometrics test. Posey's Victoria Raitliff replies, “I don’t want to take a test. Is it complicated?
@@ -193,12 +182,12 @@ async function page({ params }: PageProps) {
               className="object-cover"
             />
           </div>
-          <p className="text-base font-light">
+          <p className="!text-base !font-light">
             The Ratliff progeny look on in disbelief as Pam informs them of their villa's lack of Wi-Fi Fabio Lovino/HBO
           </p>
           <div className="py-16">
             <h2 className="mb-4">Personalised wellness regimens</h2>
-            <p className="text-lg leading-relaxed">
+            <p className="!text-lg leading-relaxed">
               Immediately after the detox exchange, Pam segues into her spiel about how the Ratliffs won’t even have
               time to be bored on account of the busy schedule they’ll have “based on [their] own personal goals” and a
               biometrics test. Posey's Victoria Raitliff replies, “I don’t want to take a test. Is it complicated?
@@ -227,8 +216,8 @@ async function page({ params }: PageProps) {
             ))}
           </div>
         </div>
-        <div className="min-w-96 h-dvh sticky top-0">
-          <h2 className="py-6 border-b border-gray-300">Relate Articles</h2>
+        <div className="min-w-96 h-fit sticky top-0">
+          <h2 className="py-6 border-b border-gray-300">Related Articles</h2>
           <div className="flex flex-col divide-y divide-gray-200">
             {Array.from({ length: 5 }).map((_, i) => (
               <Link key={i} href={"#"}>
@@ -253,8 +242,8 @@ async function page({ params }: PageProps) {
         </div>
       </div>
       <Banner
-        icon={icon}
-        classNames={"max-h-[480px]"}
+        icon={<ArrowUpRightIcon className="h-8 w-8 stroke-3" />}
+        classNames="max-h-[480px]"
         rounded={false}
         textPosition="left"
         imageUrl="https://s3-alpha-sig.figma.com/img/1102/3bdc/52fab95707301aafd701bc1d422b562a?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=QXBf4kOtstYhixXVKvV-wLCdPtiWsVtLaLP5OXczFtCMVfzkiF1BK08~JnS0WpmvJ-80luNPk2PWsakQkoUY-N1AiU~q4fA~sNYSTeHo45vTFjs8oKtJqyS5-d-kX0kaB6sDkvpGK6W6LKMZafLFGtn0PNDaE54RfNYwRC1afUJHPwssFAu41Y3u3AW~CF-kY0VrnAQ59TugkudswO7Vp4XRwfRqI9ywhBRtOUujdRNMREXtAaWCeIo6pFxJ~P8Xy1vJIDuULl2rluTN1067RnXqcbA2vCeTGne07hcZcuenrE82ljHmJKKEbfhjVPhnYH1WhOq8BIyXxydaT1w1VA__"
