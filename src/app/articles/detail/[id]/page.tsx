@@ -4,86 +4,28 @@ import Button from "@/shared/components/Button";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
-import { Metadata } from "next";
-
-interface PageProps {
-  params: {
-    id: string;
-  };
-}
 
 type Tag = {
   label: string;
   link: string;
 };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { id } = await params;
-  return {
-    title: `Article ${id}`,
-    description: "Explaining every wellness buzzword from the show.",
-  };
-}
-
-export default async function page({ params }: PageProps) {
-  const { id } = await params;
+export default async function Page() {
   const tags: Tag[] = [
-    {
-      label: "Entertainment",
-      link: "#",
-    },
-    {
-      label: "HBO",
-      link: "#",
-    },
-    {
-      label: "Lisa",
-      link: "#",
-    },
-    {
-      label: "Koh Samui",
-      link: "#",
-    },
-    {
-      label: "Sea",
-      link: "#",
-    },
-    {
-      label: "Island",
-      link: "#",
-    },
-    {
-      label: "Resort",
-      link: "#",
-    },
-    {
-      label: "Entertainment",
-      link: "#",
-    },
-    {
-      label: "HBO",
-      link: "#",
-    },
-    {
-      label: "Lisa",
-      link: "#",
-    },
-    {
-      label: "Koh Samui",
-      link: "#",
-    },
-    {
-      label: "Sea",
-      link: "#",
-    },
-    {
-      label: "Island",
-      link: "#",
-    },
-    {
-      label: "Resort",
-      link: "#",
-    },
+    { label: "Entertainment", link: "#" },
+    { label: "HBO", link: "#" },
+    { label: "Lisa", link: "#" },
+    { label: "Koh Samui", link: "#" },
+    { label: "Sea", link: "#" },
+    { label: "Island", link: "#" },
+    { label: "Resort", link: "#" },
+    { label: "Entertainment", link: "#" },
+    { label: "HBO", link: "#" },
+    { label: "Lisa", link: "#" },
+    { label: "Koh Samui", link: "#" },
+    { label: "Sea", link: "#" },
+    { label: "Island", link: "#" },
+    { label: "Resort", link: "#" },
   ];
 
   return (
@@ -91,7 +33,7 @@ export default async function page({ params }: PageProps) {
       <div className="relative w-full aspect-[4/3] md:aspect-[16/9] max-h-[700px] min-h-64">
         <Image
           src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-          alt="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
+          alt="img"
           fill
           className="object-cover w-full h-full"
         />
@@ -113,7 +55,7 @@ export default async function page({ params }: PageProps) {
             <span className="mx-1">
               <ChevronRightIcon className="w-4 h-4" />
             </span>
-            <span className="text-primary">{`White Lotus Season ${id}`}</span>
+            <span className="text-primary">{`White Lotus Season`}</span>
           </p>
           <p className="!text-sm !font-light text-black/50 ">March 11, 2025</p>
           <p className="py-16 !text-lg leading-relaxed">
@@ -133,7 +75,7 @@ export default async function page({ params }: PageProps) {
           <div className="overflow-hidden relative w-full aspect-[16/9] rounded-xl">
             <Image
               src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-              alt="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
+              alt="img"
               fill
               className="object-cover"
             />
@@ -182,7 +124,7 @@ export default async function page({ params }: PageProps) {
           <div className="overflow-hidden relative w-full aspect-[16/9] rounded-xl">
             <Image
               src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-              alt="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
+              alt="img"
               fill
               className="object-cover"
             />
@@ -230,7 +172,7 @@ export default async function page({ params }: PageProps) {
                   <div className="overflow-hidden relative aspect-[16/9] rounded-lg w-24 h-24">
                     <Image
                       src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-                      alt="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
+                      alt="img"
                       fill
                       className="object-cover"
                     />
