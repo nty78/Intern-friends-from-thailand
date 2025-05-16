@@ -3,15 +3,18 @@ import Banner from "@/shared/components/Banner";
 import BlogCard from "@/shared/components/BlogCard";
 import Button from "@/shared/components/Button";
 import Search from "@/shared/components/Search";
-import SwiperComponent from "@/shared/components/Swiper";
 import { ArrowUpRightIcon } from "@heroicons/react/24/solid";
 import React, { useEffect, useRef, useState } from "react";
-import { SwiperOptions } from "swiper/types";
 
-function page() {
+type FilterButton = {
+  label: string;
+  value: string;
+};
+
+export default function Page() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
-  const filterButton: any[] = [
+  const filterButton: FilterButton[] = [
     { label: "News", value: "news" },
     { label: "Promotion", value: "promotion" },
     { label: "Event", value: "event" },
@@ -99,5 +102,3 @@ function page() {
     </div>
   );
 }
-
-export default page;

@@ -3,6 +3,7 @@
 import React from "react";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import Button from "@/shared/components/Button";
+import Image from "next/image";
 
 function Page() {
   return (
@@ -16,7 +17,7 @@ function Page() {
       <Button
         label="ตำแหน่งที่เปิดรับ"
         size="medium"
-        classNames="bg-black text-white hover:bg-black py-[12px] px-[24px] rounded-full"
+        classNames="bg-black text-white hover:bg-gray-800 py-[12px] px-[24px] rounded-full"
         shape="pill"
         impact="bold"
         icon={<ArrowForwardIcon fontSize="medium" />}
@@ -27,14 +28,14 @@ function Page() {
       {/* Container สำหรับรูปภาพ */}
       <div className="flex flex-col items-center space-y-[48px] w-full px-4 md:px-0">
         {/* รูปภาพ 1 */}
-        <img
+        <Image
           src="/test.jpg"
           alt="รูปภาพที่เกี่ยวข้อง"
           className="w-full max-w-[1814.63px] h-auto rounded-[32px] object-cover"
         />
 
         {/* รูปภาพ 2 */}
-        <img
+        <Image
           src="/logo_back.svg"
           alt="โลโก้สีดำ"
           className="w-full max-w-[880px] h-auto object-contain"
@@ -42,13 +43,13 @@ function Page() {
       </div>
 
       {/* ข้อความหลังจากรูปภาพ */}
-      <div className="mt-[34px] text-center text-[36px] md:text-[48px] font-bold leading-[100%] text-gray-700 font-title w-full max-w-[1232px] px-4 md:px-0">
+      <div className="mt-[34px] text-center text-[36px] md:text-[48px] font-bold leading-[100%] text-black font-title w-full max-w-[1232px] px-4 md:px-0 mb-[32px]">
         <h3>เป็นสตาร์ทอัพในอุตสาหกรรมการท่องเที่ยวที่มีผู้ติดตามจากต่างชาติ</h3>
         <h3>ที่กำลังจะเดินทางมาเที่ยวประเทศไทยกว่า 500,000 คน</h3>
       </div>
 
       {/* ข้อความเพิ่มเติม */}
-      <div className="mt-[32px] text-center text-[18px] md:text-[24px] font-normal leading-[150%] text-gray-700 font-title w-full max-w-[1232px] px-4 md:px-0 space-y-[8px]">
+      <div className="mt-[32px] mb-[120px] text-center text-[18px] md:text-[24px] font-normal leading-[150%] text-gray-700 font-title w-full max-w-[1232px] px-4 md:px-0 space-y-[8px]">
         <p>
           เรามุ่งมั่นที่จะสร้างประสบการณ์การเดินทางที่น่าจดจำในประเทศไทยโดยเชื่อในทีมงานที่มีความหลงใหลและความคิดสร้างสรรค์
         </p>
@@ -87,8 +88,8 @@ function Page() {
       </div>
 
       {/* พื้นที่สีฟ้า */}
-      <div className="w-full bg-blue-600 py-[80px] px-4 md:px-32 flex flex-col items-center">
-        <div className="w-full max-w-[1280px] flex flex-col xl:flex-row gap-[32px] px-4 md:px-[48px]">
+      <div className="w-full bg-primary py-[80px] px-4 md:px-32 flex flex-col items-center">
+        <div className="w-full max-w-[1280px] flex flex-col xl:flex-row gap-[32px] px-4 md:px-[48px] mb-[32px]">
           {/* ตำแหน่งงานที่เปิดรับ */}
           <div className="w-full md:w-fit space-y-8">
             <h2 className="font-display font-bold text-[36px] md:text-[48px] leading-[100%] tracking-[0%] text-white">
@@ -111,12 +112,28 @@ function Page() {
 
           {/* รูปภาพด้านขวา */}
           <div className="w-full xl:w-[40%] ">
-            <img
+            <Image
               src="/people/1.svg"
               alt="รูปภาพที่เกี่ยวข้อง"
               className="w-full h-auto rounded-[32px] object-cover flex-none"
             />
           </div>
+        </div>
+
+        {/* กรอบ 4 เหลี่ยม พร้อมข้อความ */}
+        <div className="w-[1116px] h-auto bg-[#EDF4FA] border border-gray-300 rounded-[32px] flex flex-col items-start gap-2 p-6 mb-[88px]">
+          <h2 className="font-display font-bold text-[32px] md:text-[48px] leading-[100%] tracking-[0%] text-black px-4 md:px-10">
+            วิธีกาารสมัคร
+          </h2>
+          <ul className="text-[16px] text-black space-y-2 list-disc px-4 md:px-10">
+            <h6>
+              กรุณาส่งประวัติย่อ และจดหมายแนะนำตัวมาที่{" "}
+              <span className="underline text-primary">
+                work.friendsfromthailand@gmail.com
+              </span>{" "}
+              เรารอคอยที่จะได้ยินจากคุณ!
+            </h6>
+          </ul>
         </div>
       </div>
     </div>

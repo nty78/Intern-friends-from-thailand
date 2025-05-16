@@ -10,7 +10,14 @@ import SwiperComponent from "@/shared/components/Swiper";
 import Button from "@/shared/components/Button";
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 
-function page() {
+type Article = {
+  url: string;
+  title: string;
+  description: string;
+  date: string;
+};
+
+export default function Page() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const configPreview = {
@@ -51,7 +58,7 @@ function page() {
     },
   } as SwiperOptions;
 
-  const data: any[] = [
+  const data: Article[] = [
     {
       url: "https://i.pinimg.com/474x/9b/aa/c0/9baac0a0297414a73189675fd8db448f.jpg",
       title: "The White Lotus Season 1: Explaining Every Wellness Buzzword on the Show So Far",
@@ -157,5 +164,3 @@ function page() {
     </div>
   );
 }
-
-export default page;

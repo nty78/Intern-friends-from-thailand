@@ -1,11 +1,18 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import React, { useState } from "react";
 import Icons from "./Icons";
 import { ChevronDownIcon } from "@heroicons/react/24/solid";
 
+type Platform = {
+  alt: string;
+  link: string;
+  img: string;
+};
+
 const Footer = () => {
-  const platforms: any[] = [
+  const platforms: Platform[] = [
     {
       alt: "Facebook",
       link: "",
@@ -94,11 +101,11 @@ const Footer = () => {
       <div className="mx-auto p-0 max-w-7xl">
         <div className="md:flex justify-between py-10 px-6 border-b md:space-x-6">
           <div className="flex-none max-w-80 md:max-w-full flex flex-col space-y-6 lg:mb-0 mb-8">
-            <img src={"/logo.svg"} alt="logo" />
+            <Image src="/logo.svg" alt="logo" />
             <div className="hidden md:flex flex-col space-y-4">
               {sponso.map((data, index) => (
                 <div key={index} className="flex items-center rounded-lg" style={{ backgroundColor: data.color }}>
-                  <img
+                  <Image
                     src={data.urlImg}
                     alt={data.title}
                     width={56}

@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/shared/components/Footer";
-import { Provider } from "react-redux";
-import store from "@/redux/store";
 import Header from "@/shared/components/Header";
 
 const geistSans = Geist({
@@ -30,17 +28,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // <Provider store={store}>
     <html lang="en">
-      {/* <head>
-        <link rel="stylesheet" href="https://use.typekit.net/hbj0rro.css" />
-      </head> */}
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Header />
         {children}
         <Footer />
       </body>
     </html>
-    // </Provider>
   );
 }
