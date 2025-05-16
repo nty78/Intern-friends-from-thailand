@@ -12,17 +12,22 @@ interface PageProps {
   };
 }
 
+type Tag = {
+  label: string;
+  link: string;
+};
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  let { id } = await params;
+  const { id } = await params;
   return {
     title: `Article ${id}`,
     description: "Explaining every wellness buzzword from the show.",
   };
 }
 
-async function page({ params }: PageProps) {
-  let { id } = await params;
-  const tags: any[] = [
+export default async function page({ params }: PageProps) {
+  const { id } = await params;
+  const tags: Tag[] = [
     {
       label: "Entertainment",
       link: "#",
@@ -86,7 +91,7 @@ async function page({ params }: PageProps) {
       <div className="relative w-full aspect-[4/3] md:aspect-[16/9] max-h-[700px] min-h-64">
         <Image
           src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-          alt={""}
+          alt="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
           fill
           className="object-cover w-full h-full"
         />
@@ -96,7 +101,7 @@ async function page({ params }: PageProps) {
             The White Lotus Season 1: Explaining Every Wellness Buzzword on the Show So Far
           </h2>
           <p className="hidden md:block text-xs md:text-lg line-clamp-1">
-            We're at a full-blown wellness resort this time around, and there are a few terms to know.
+            {"We're at a full-blown wellness resort this time around, and there are a few terms to know."}
           </p>
           <p className="hidden md:block text-white bg-black rounded-md p-1 mt-2 text-sm">Entertainment</p>
         </div>
@@ -112,7 +117,7 @@ async function page({ params }: PageProps) {
           </p>
           <p className="!text-sm !font-light text-black/50 ">March 11, 2025</p>
           <p className="py-16 !text-lg leading-relaxed">
-            Well, well, well – we’ve checked into The White Lotus season three and found ourselves at a
+            {`Well, well, well – we’ve checked into The White Lotus season three and found ourselves at a
             full-blown wellness resort. The previous two properties on Maui and Sicily had spas, sure, but
             this Thailand outpost takes it to another level with health mentors, personalised regimens, and digital
             detox bags for mobile phones. Fear not, for much else remains the same – such as the deluge of drinking, the
@@ -123,23 +128,23 @@ async function page({ params }: PageProps) {
             they didn’t asphyxiate in a malfunctioning sensory deprivation tank. After parsing all the questions that
             the premiere raises (Top of mind: is the fruit of the poisonous pong pong tree the real killer, and the
             gunshots a mere red herring?) we’ve decided to take a beat to unpack all the wellness buzzwords that feature
-            in episode one.
+            in episode one.`}
           </p>
           <div className="overflow-hidden relative w-full aspect-[16/9] rounded-xl">
             <Image
               src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-              alt=""
+              alt="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
               fill
               className="object-cover"
             />
           </div>
           <p className="!text-base !font-light">
-            The Ratliff progeny look on in disbelief as Pam informs them of their villa's lack of Wi-Fi Fabio Lovino/HBO
+            {`The Ratliff progeny look on in disbelief as Pam informs them of their villa's lack of Wi-Fi Fabio Lovino/HBO`}
           </p>
           <div className="py-16">
             <h2 className="mb-4">Digital detox</h2>
             <p className="!text-lg !leading-relaxed">
-              When Lochlan Ratliff (Sam Nivola), the youngest member of the wealthy North Carolina Ratliff clan, asks
+              {`When Lochlan Ratliff (Sam Nivola), the youngest member of the wealthy North Carolina Ratliff clan, asks
               health mentor Pam (Morgana O'Reilly) for the wifi password, she responds, “The hotel is a digital detox
               area – focus on being present, and each other, and self-care,” before adding in response to near-unanimous
               upset, “It’s optional.” Indeed, signs marking phones with a circle and an X are often pointed to when a
@@ -154,13 +159,13 @@ async function page({ params }: PageProps) {
               Blue Lagoon: “That’s the only place I actually left my phone in the spa locker because I was scared I was
               going to get in trouble – which is agonising because it's so beautiful [there]. They have a system where
               you can ask the staff to take a photo of you on their phones and they'll send it to you later. Which also
-              sucks because as we all know, random strangers take the worst photos of us and almost never get the shot.”
+              sucks because as we all know, random strangers take the worst photos of us and almost never get the shot.”`}
             </p>
           </div>
           <div className="pb-16">
             <h2 className="mb-4">Personalised wellness regimens</h2>
             <p className="!text-lg !leading-relaxed">
-              Immediately after the detox exchange, Pam segues into her spiel about how the Ratliffs won’t even have
+              {`Immediately after the detox exchange, Pam segues into her spiel about how the Ratliffs won’t even have
               time to be bored on account of the busy schedule they’ll have “based on [their] own personal goals” and a
               biometrics test. Posey's Victoria Raitliff replies, “I don’t want to take a test. Is it complicated?
               We’re jet-lagged…” to which Pam responds, “We get a whole bunch of data, and I take those results and
@@ -171,24 +176,24 @@ async function page({ params }: PageProps) {
               that shot highly pressurised air at my speedo-clad body to assess my body fat percentage. When asked,
               Misner rattles off a laundry list of properties doing something similar in this vein: “1 Hotel Hanalei Bay
               has a whole medi arm, Sensei, SHA, Zulal Wellness Resort by Chiva Som, Canyon Ranch, various Four Seasons,
-              and then quite a few medi spas in Europe like Lanserhof and Chenot.
+              and then quite a few medi spas in Europe like Lanserhof and Chenot.`}
             </p>
           </div>
           <div className="overflow-hidden relative w-full aspect-[16/9] rounded-xl">
             <Image
               src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-              alt=""
+              alt="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
               fill
               className="object-cover"
             />
           </div>
           <p className="!text-base !font-light">
-            The Ratliff progeny look on in disbelief as Pam informs them of their villa's lack of Wi-Fi Fabio Lovino/HBO
+            {`The Ratliff progeny look on in disbelief as Pam informs them of their villa's lack of Wi-Fi Fabio Lovino/HBO`}
           </p>
           <div className="py-16">
             <h2 className="mb-4">Personalised wellness regimens</h2>
             <p className="!text-lg leading-relaxed">
-              Immediately after the detox exchange, Pam segues into her spiel about how the Ratliffs won’t even have
+              {`Immediately after the detox exchange, Pam segues into her spiel about how the Ratliffs won’t even have
               time to be bored on account of the busy schedule they’ll have “based on [their] own personal goals” and a
               biometrics test. Posey's Victoria Raitliff replies, “I don’t want to take a test. Is it complicated?
               We’re jet-lagged…” to which Pam responds, “We get a whole bunch of data, and I take those results and
@@ -199,7 +204,7 @@ async function page({ params }: PageProps) {
               that shot highly pressurised air at my speedo-clad body to assess my body fat percentage. When asked,
               Misner rattles off a laundry list of properties doing something similar in this vein: “1 Hotel Hanalei Bay
               has a whole medi arm, Sensei, SHA, Zulal Wellness Resort by Chiva Som, Canyon Ranch, various Four Seasons,
-              and then quite a few medi spas in Europe like Lanserhof and Chenot.
+              and then quite a few medi spas in Europe like Lanserhof and Chenot.`}
             </p>
           </div>
           <div className="flex space-x-2 space-y-2 flex-wrap">
@@ -225,7 +230,7 @@ async function page({ params }: PageProps) {
                   <div className="overflow-hidden relative aspect-[16/9] rounded-lg w-24 h-24">
                     <Image
                       src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-                      alt=""
+                      alt="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
                       fill
                       className="object-cover"
                     />
@@ -253,5 +258,3 @@ async function page({ params }: PageProps) {
     </>
   );
 }
-
-export default page;

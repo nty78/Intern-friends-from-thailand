@@ -25,7 +25,7 @@ const SwiperComponent = forwardRef<SwiperComponentRef, SwiperComponentProps>(
     const swiperRef = useRef<SwiperClass | null>(null);
 
     const mapSwiperEventsToProps = (events: Partial<SwiperEvents>) => {
-      const mapped: Record<string, any> = {};
+      const mapped: Record<string, unknown> = {};
 
       for (const key in events) {
         const value = events[key as keyof SwiperEvents];

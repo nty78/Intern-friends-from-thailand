@@ -1,6 +1,7 @@
 import Link from "next/link";
 import React from "react";
 import Button from "./Button";
+import Image from "next/image";
 
 interface IconProps {
   items: {
@@ -19,7 +20,7 @@ const Icons: React.FC<IconProps> = ({ classNames, items, classButton }) => {
         <Link key={index} href={item.link ?? "#"} target="_blank">
           <Button
             classNames={`w-10 h-10 !p-0 ${classButton}`}
-            icon={<img src={item.img} alt={item.alt} className="w-full h-full object-cover" />}
+            icon={<Image src={item.img} alt={item.alt} className="w-full h-full object-cover" />}
             shape="pill"
           />
         </Link>

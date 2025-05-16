@@ -1,11 +1,16 @@
 "use client";
 import React from "react";
 import Icons from "./Icons";
-import Button from "./Button";
 import Image from "next/image";
 
+type Platform = {
+  alt: string;
+  link: string;
+  img: string;
+};
+
 function Header() {
-  const platforms: any[] = [
+  const platforms: Platform[] = [
     { alt: "Instagram", link: "", img: "/icons/header/Instagram.svg" },
     { alt: "Youtube", link: "", img: "/icons/header/Youtube.svg" },
     { alt: "Tiktok", link: "", img: "/icons/header/Tiktok.svg" },
