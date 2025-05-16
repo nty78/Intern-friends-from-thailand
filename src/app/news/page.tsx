@@ -96,15 +96,6 @@ function page() {
         title="Who can show you around better than a local?"
         buttonLabel="Let’s find yourss!"
       />
-      <Banner
-        icon={<ArrowUpRightIcon className="h-8 w-8 stroke-3" />}
-        classNames="max-h-[480px]"
-        rounded={false}
-        textPosition="left"
-        imageUrl="https://s3-alpha-sig.figma.com/img/1102/3bdc/52fab95707301aafd701bc1d422b562a?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=QXBf4kOtstYhixXVKvV-wLCdPtiWsVtLaLP5OXczFtCMVfzkiF1BK08~JnS0WpmvJ-80luNPk2PWsakQkoUY-N1AiU~q4fA~sNYSTeHo45vTFjs8oKtJqyS5-d-kX0kaB6sDkvpGK6W6LKMZafLFGtn0PNDaE54RfNYwRC1afUJHPwssFAu41Y3u3AW~CF-kY0VrnAQ59TugkudswO7Vp4XRwfRqI9ywhBRtOUujdRNMREXtAaWCeIo6pFxJ~P8Xy1vJIDuULl2rluTN1067RnXqcbA2vCeTGne07hcZcuenrE82ljHmJKKEbfhjVPhnYH1WhOq8BIyXxydaT1w1VA__"
-        title="Who can show you around better than a local?"
-        buttonLabel="Let’s find yourss!"
-      />
     </div>
   );
 }
