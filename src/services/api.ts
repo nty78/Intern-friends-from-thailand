@@ -1,4 +1,4 @@
-const BASE_URL = process.env.PUBLIC_API_URL;
+const BASE_URL = process.env.API_BASE_URL;
 
 export const fetchData = async (endpoint: string, options = {}) => {
   try {

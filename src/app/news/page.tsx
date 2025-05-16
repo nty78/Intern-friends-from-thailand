@@ -86,6 +86,7 @@ function page() {
           ))}
         </div>
       </div>
+
       <Banner
         icon={<ArrowUpRightIcon className="h-8 w-8 stroke-3" />}
         classNames="max-h-[480px]"
