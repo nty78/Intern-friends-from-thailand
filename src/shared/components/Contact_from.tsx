@@ -1,14 +1,13 @@
 "use client";
-
 import React, { useState } from "react";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import Button from "@/shared/components/Button";
 import TextField from "@mui/material/TextField";
+import Image from "next/image";
 
-// กำหนด interface สำหรับ formData
+// Interface สำหรับ formData
 interface FormData {
   firstName: string;
-  lastName: string;
   phone: string;
   address: string;
   description: string;
@@ -19,11 +18,20 @@ interface FormData {
   youtube: string;
 }
 
-const ContactForm = () => {
+type Contact = {
+  img:string;
+  headContact:string;
+  supContact:string;
+}
+
+interface ContactFormProps {
+  data:Contact;
+}
+
+const ContactForm: React.FC<ContactFormProps> = ({data}) => {
   // State
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
-    lastName: "",
     phone: "",
     address: "",
     description: "",
@@ -63,7 +71,7 @@ const ContactForm = () => {
   // Local Types
   const localTypes = [
     "Travel Buddy / เพื่อนพาเที่ยว",
-    "Photography/ ตากล้อง-ถ่ายภาพ",
+    "Photography / ตากล้อง-ถ่ายภาพ",
     "Driver / คนขับรถ (มีรถ หรือไม่มีรถก็ได้)",
     "Interpreter / ล่าม",
     "Professional tour guide / ไกด์แบบมีบัตรไกด์",
@@ -71,54 +79,52 @@ const ContactForm = () => {
   ];
 
   // Input Fields
-  const inputFields: { name: keyof FormData; label: string }[] = [
+  const inputFields = [
     { name: "firstName", label: "ชื่อ" },
-    { name: "lastName", label: "นามสกุล" },
     { name: "phone", label: "เบอร์โทรศัพท์" },
     { name: "address", label: "ที่อยู่" },
     { name: "description", label: "Description" },
   ];
 
   // Social Media Fields
-  const socialFields: { name: keyof FormData; label: string; icon: string }[] =
-    [
-      { name: "facebook", label: "Facebook", icon: "/icons/facebook.svg" },
-      { name: "instagram", label: "Instagram", icon: "/icons/instagram.svg" },
-      { name: "tiktok", label: "TikTok", icon: "/icons/tiktok.svg" },
-      { name: "youtube", label: "YouTube", icon: "/icons/youtube.svg" },
-    ];
+  const socialFields = [
+    { name: "facebook", label: "Facebook", icon: "/icons/facebook.svg" },
+    { name: "instagram", label: "Instagram", icon: "/icons/instagram.svg" },
+    { name: "tiktok", label: "TikTok", icon: "/icons/tiktok.svg" },
+    { name: "youtube", label: "YouTube", icon: "/icons/youtube.svg" },
+  ];
 
   return (
-    <div className="flex flex-col md:flex-row w-full max-w-7xl h-full md:h-[800px] mx-auto overflow-hidden rounded-[40px] bg-white relative">
+    <div className="flex flex-col md:flex-row w-full max-w-5xl h-full md:h-[800px] mx-auto overflow-hidden rounded-[40px] bg-white relative">
       {/* Left Image Section */}
-      <div className="flex-1 bg-cover bg-center rounded-t-[40px] md:rounded-l-[40px] md:rounded-tr-none relative">
-        <img
-          src="/people/3.jpg"
-          alt="รูปภาพที่เกี่ยวข้อง"
+      <div className="flex-1 bg-cover bg-center rounded-t-[40px] md:rounded-l-[40px] md:rounded-tr-none relative min-h-[300px] md:min-h-auto">
+        <Image
+          src={data.img}
+          alt={data.img}
           className="w-full h-full object-cover rounded-t-[40px] md:rounded-l-[40px] md:rounded-tr-none"
         />
 
-        {/* Overlay Text */}
-        <div className="absolute inset-0 flex items-end justify-start bg-black/60 rounded-t-[40px] md:rounded-l-[40px] md:rounded-tr-none p-8">
-          <h2 className="w-[688px] h-[147px] font-title font-bold text-[80px] leading-[100%] tracking-[0px] text-white">
-            ไม่ต้องห่วง เราได้เตรียมเครื่องมือให้คุณ พร้อมแล้ว
-            และหากคุณยังไม่มีไอเดีย เราจะช่วยให้ไอเดียคุณเอง
-          </h2>
-        </div>
+        {/* Text Overlay */}
+        {(data.headContact || data.supContact) && (
+          <div className="absolute inset-0 flex flex-col items-start justify-end bg-black/50 text-white p-8 rounded-[40px] md:rounded-l-[40px] md:rounded-tr-none">
+            <h2 className="text-4xl font-bold mb-4">
+              {data.headContact}
+            </h2>
+            <p className="text-lg">
+                {data.supContact}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Right Form Section */}
-      <div className="w-[480px] h-[800px] gap-[32px] pt-[64px] pr-[24px] pb-[64px] pl-[24px] bg-white rounded-b-[40px] md:rounded-r-[40px] max-h-full overflow-y-auto">
-        {/* Header */}
-        <h2 className="text-2xl font-bold">
+      <div className="w-full md:w-[480px] h-auto md:h-[800px] gap-8 pt-12 pr-6 pb-12 pl-6 bg-white rounded-b-[40px] md:rounded-r-[40px] max-h-full overflow-y-auto">
+        <h2 className="text-2xl md:text-3xl font-bold mb-8">
           กรอกฟอร์มด้านล่างนี้ แล้วรอการติดต่อกลับจากเรา
         </h2>
-
-        {/* Form */}
         <form className="grid grid-cols-1 gap-y-6" onSubmit={handleSubmit}>
-          {/* Local Types */}
           <fieldset className="space-y-4 mb-4">
-            <legend className="text-xl font-bold">
+            <legend className="text-xl md:text-2xl font-bold">
               ประเภทของ Local (เลือกได้มากกว่า 1)
             </legend>
             <div className="space-y-2 border-b pb-4">
@@ -130,62 +136,51 @@ const ContactForm = () => {
                     onChange={handleCheckboxChange}
                     className="mr-2"
                   />
-                  {type === "Professional tour guide"
-                    ? "ไกด์มีใบรับรอง"
-                    : type === "Other"
-                      ? "อื่นๆ / Other"
-                      : type}
+                  {type}
                 </label>
               ))}
             </div>
           </fieldset>
 
-          {/* Contact Information */}
-          <div className="space-y-6 py-4 border-gray-300">
-            <h4 className="text-xl font-bold">ประเภทของ Local</h4>
+          {inputFields.map((field) => (
+            <TextField
+              key={field.name}
+              name={field.name}
+              label={field.label}
+              value={formData[field.name as keyof FormData]}
+              onChange={handleInputChange}
+              fullWidth
+              variant="standard"
+              multiline
+            />
+          ))}
 
-            {inputFields.map((field) => (
+          {socialFields.map((field) => (
+            <div key={field.name} className="flex items-center mb-4">
+              <Image
+                src={field.icon}
+                alt={field.label}
+                className="w-6 h-6 mr-4 rounded-lg object-cover flex-shrink-0"
+              />
               <TextField
-                key={field.name}
                 name={field.name}
                 label={field.label}
-                value={formData[field.name]}
+                value={formData[field.name as keyof FormData]}
                 onChange={handleInputChange}
                 fullWidth
                 variant="standard"
               />
-            ))}
+            </div>
+          ))}
 
-            {/* Social Media Fields */}
-            {socialFields.map((field) => (
-              <div key={field.name} className="flex items-center mb-4">
-                <img
-                  src={field.icon}
-                  alt={field.label}
-                  className="w-6 h-6 mr-4 rounded-lg object-cover flex-shrink-0"
-                />
-                <TextField
-                  name={field.name}
-                  label={field.label}
-                  value={formData[field.name]}
-                  onChange={handleInputChange}
-                  fullWidth
-                  variant="standard"
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Submit Button */}
           <Button
             label="ส่งข้อมูล"
             size="medium"
-            classNames="bg-black text-white hover:bg-black py-[12px] px-[24px] rounded-full w-[135px]"
+            classNames="w-[135px] h-[48px] gap-[8px] rounded-[90px] px-[16px] bg-black text-white hover:bg-gray-800 flex items-center"
             shape="pill"
             impact="bold"
             icon={<ArrowForwardIcon fontSize="medium" />}
             iconPosition="right"
-            onClick={() => console.log("Button clicked!")}
           />
         </form>
       </div>

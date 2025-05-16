@@ -5,81 +5,110 @@ import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import Button from "@/shared/components/Button";
 import SwiperComponent from "@/shared/components/Swiper";
 import { SwiperOptions } from "swiper/types";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import { Autoplay} from "swiper/modules";
 import ContactForm from "@/shared/components/Contact_from";
-
-const configPreview: SwiperOptions = {
-  slidesPerView: "auto",
-  spaceBetween: 15,
-  loop: true,
-  centeredSlides: true,
-  pagination: {
-    clickable: true,
-  },
-  modules: [Autoplay],
-  autoHeight: false,
-  // autoplay: {
-  //   delay: 3000,
-  //   disableOnInteraction: false,
-  // },
-  simulateTouch: false,
-  allowTouchMove: false,
-};
-
-const data = [
-  {
-    url: "https://images.unsplash.com/photo-1746555702228-5c4f5436d4b7?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  },
-  // {
-  //   url: "https://images.unsplash.com/photo-1747110325205-cb454d10ad1c?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-
-  // },
-  // {
-  //    url: "https://images.unsplash.com/photo-1745679519301-4d612cdea170?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-
-  // },
-];
+import Image from "next/image";
 
 function Page() {
+    const imageContact = {
+      img:"/people/2.svg",
+      headContact:"ไม่ต้องห่วง เราได้เตรียมเครื่องมือให้คุณ พร้อมแล้ว และหากคุณยังไม่มีไอเดีย เราจะช่วยให้ไอเดียคุณเอง",
+      supContact:"เพียงแค่คุณ พูดภาษาต่างประเทศได้ ชอบแชร์มุมมอง และ ประสบการณ์ต่างๆ ให้ผู้คน"
+    };
+    
+  const configPreview: SwiperOptions = {
+    slidesPerView: "auto",
+    spaceBetween: 15,
+    loop: true,
+    centeredSlides: true,
+    pagination: {
+      clickable: true,
+    },
+    modules: [Autoplay],
+    autoHeight: false,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+    simulateTouch: false,
+    allowTouchMove: false,
+  };
+
+  const data = [
+    {
+      url: "https://images.unsplash.com/photo-1746555702228-5c4f5436d4b7?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+
+    {
+      url: "https://images.unsplash.com/photo-1747110325205-cb454d10ad1c?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1745679519301-4d612cdea170?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1747002723627-64bd22456217?q=80&w=1970&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1747002723627-64bd22456217?q=80&w=1970&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1746555702228-5c4f5436d4b7?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+
+    {
+      url: "https://images.unsplash.com/photo-1747110325205-cb454d10ad1c?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1745679519301-4d612cdea170?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1747002723627-64bd22456217?q=80&w=1970&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1747002723627-64bd22456217?q=80&w=1970&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    },
+  ];
+  
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-white">
       <>
-      {/* ส่วนหัว */}
-      <h1 className="mt-[144px] text-[80px] font-extrabold leading-none m-0 font-title">
-        สมัครเป็น Local Guide กับเรา
-      </h1>
+        {/* ส่วนหัว */}
+        <h1 className="mt-[144px] text-[80px] font-extrabold leading-none m-0 font-title">
+          สมัครเป็น Local Guide กับเรา
+        </h1>
 
-      {/* ประโยคต่อจากหัวข้อ */}
-      <p className="mt-[32px] w-[634px] h-[112px] font-normal text-center leading-[100%] tracking-[0] text-gray-700">
-        นำเที่ยว ช่างภาพ ขับรถรับส่ง
-        และหลากหลายความสามารถที่คุณสามารถมอบให้นักท่องเที่ยวได้
-      </p>
+        {/* ประโยคต่อจากหัวข้อ */}
+        <p className=" mt-[32px] mb-[32px] w-[634px] h-[112px] font-normal text-center leading-[100%] tracking-[0] text-gray-700">
+          นำเที่ยว ช่างภาพ ขับรถรับส่ง <br />
+          และหลากหลายความสามารถที่คุณสามารถมอบให้นักท่องเที่ยวได้
+        </p>
 
-      {/* ปุ่มสมัคร */}
-      <Button
-        label="สมัครเลย"
-        size="medium"
-        classNames="bg-black text-white hover:bg-gray-800 pr-0 flex items-center gap-[24px] rounded-full py-3 px-6"
-        shape="pill"
-        impact="bold"
-        icon={
-          <span className="flex items-center justify-center w-[40px] h-[40px] bg-black rounded-full">
-            <ArrowUpRightIcon className="h-6 w-6 text-white" />
-          </span>
-        }
-        iconPosition="right"
-        onClick={() => console.log("Button clicked!")}
-      />
+        {/* ปุ่มสมัคร */}
+        <Button
+          label="สมัครเลย"
+          size="medium"
+          classNames="bg-black text-white hover:bg-gray-800 pr-0 flex items-center gap-[24px] rounded-full py-3 px-6"
+          shape="pill"
+          impact="bold"
+          icon={
+            <span className="flex items-center justify-center w-[40px] h-[40px] bg-black rounded-full">
+              <ArrowUpRightIcon className="h-6 w-6 text-white" />
+            </span>
+          }
+          iconPosition="right"
+          onClick={() => console.log("Button clicked!")}
+        />
       </>
 
       {/* Swiper */}
       <SwiperComponent
+        className="w-full mt-[64px] [&_.swiper-slide]:!w-80"
         slides={data.map((item, i) => (
           <div
             key={i}
             className="relative h-[450px] overflow-hidden rounded-2xl"
           >
-            <img
+            <Image
               src={item.url}
               alt={i.toString()}
               className="object-cover"
@@ -121,7 +150,7 @@ function Page() {
                 key={index}
                 className="relative w-[384px] h-[298px] gap-[16px] pt-[32px] pr-[24px] pb-[32px] pl-[24px] rounded-[24px] bg-white shadow-lg"
               >
-                <img
+                <Image
                   src={`/icons/glob.svg`}
                   alt={title}
                   className="absolute rounded-full object-cover w-[74.33px] h-[74.32px] top-[10.84px] left-[10.84px]"
@@ -139,10 +168,10 @@ function Page() {
       </div>
 
       {/* Contact Form Section */}
-      <div className="flex flex-col md:flex-row w-full bg-primary py-10 md:py-20 px-6 md:px-32">
-        <ContactForm />
+      <div className="w-full bg-primary py-10 md:py-20 px-6 md:px-32">
+        <ContactForm data={imageContact} />
       </div>
-    </div>
+      </div>
   );
 }
 
