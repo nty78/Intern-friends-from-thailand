@@ -64,7 +64,7 @@ const ContactForm: React.FC<ContactFormProps> = ({data}) => {
   };
 
   const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
     console.log(formData);
   };
 
@@ -160,6 +160,7 @@ const ContactForm: React.FC<ContactFormProps> = ({data}) => {
               <Image
                 src={field.icon}
                 alt={field.label}
+                fill
                 className="w-6 h-6 mr-4 rounded-lg object-cover flex-shrink-0"
               />
               <TextField
