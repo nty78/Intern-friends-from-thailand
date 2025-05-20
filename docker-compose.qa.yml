@@ -1,0 +1,24 @@
+services:
+  fft-web:
+    image: fft-web
+    container_name: fft-web
+    hostname: fft-web
+    build:
+      context: .
+      dockerfile: Dockerfile.qa
+    expose:
+      - 3000
+    networks:
+      - fft-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "7"
+    restart: always
+
+networks:
+  fft-network:
+    name: fft-network
+    driver: bridge
+    external: true
