@@ -1,0 +1,29 @@
+name: FFT Web CI/CD Pipeline On Dev Server
+on:
+  push:
+    branches: [main]
+jobs:
+  build-dev:
+    name: Build FFT Web to Dev Server
+    if: github.ref == 'refs/heads/main'
+    runs-on: [PGM-DEV-SRV]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set Environment Variables For Dev Server
+        run: |
+          cat <<EOF > .env
+          API_BASE_URL=${{ secrets.API_BASE_URL }}
+          EOF
+  deploy-dev:
+    name: Deploy FFT Web to Dev Server
+    if: github.ref == 'refs/heads/main'
+    needs: build-dev
+    runs-on: [PGM-DEV-SRV]
+    steps:
+      - name: Deploy FFT Web For Dev Server
+        run: |
+          docker-compose -f docker-compose.qa.yml down --rmi all
+          docker-compose -f docker-compose.qa.yml up -d --build

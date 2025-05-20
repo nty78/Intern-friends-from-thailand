@@ -1,10 +1,16 @@
-// next.config.js
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  compress: true,
+  output: "standalone",
+  crossOrigin: 'anonymous',
   images: {
-    domains: ["s3-alpha-sig.figma.com", "i.pinimg.com", "images.unsplash.com"],
-  },
+    remotePatterns: [
+      { protocol: 'https', hostname: 's3-alpha-sig.figma.com' },
+      { protocol: 'https', hostname: 'i.pinimg.com' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+    ],
+  }
 };
 
 export default nextConfig;
