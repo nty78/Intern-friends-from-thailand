@@ -21,7 +21,7 @@ const HeaderSections: React.FC<HeaderSectionsProps> = ({ config, urls }) => {
       <SwiperComponent
         slides={urls.map((data, i) => (
           <div key={i} className="relative w-full aspect-[16/9] max-h-[700px]">
-            <Image src={data.url} alt={data.title} className="object-cover w-full h-full" loading="lazy" />
+            <Image src={data.url} alt={data.title} fill className="object-cover" loading="lazy" />
             <div className="absolute inset-0 flex flex-col items-start justify-end text-white text-left bg-black/40 p-16">
               <h2 className="line-clamp-2">{data.title}</h2>
               <p className="text-xs md:text-lg line-clamp-1">{data.description}</p>

@@ -101,7 +101,9 @@ const Footer = () => {
       <div className="mx-auto p-0 max-w-7xl">
         <div className="md:flex justify-between py-10 px-6 border-b md:space-x-6">
           <div className="flex-none max-w-80 md:max-w-full flex flex-col space-y-6 lg:mb-0 mb-8">
-            <Image src="/logo.svg" alt="logo" />
+            <div className="relative w-full h-7">
+              <Image src="/logo.svg" alt="logo" fill className="object-contain" />
+            </div>
             <div className="hidden md:flex flex-col space-y-4">
               {sponso.map((data, index) => (
                 <div key={index} className="flex items-center rounded-lg" style={{ backgroundColor: data.color }}>

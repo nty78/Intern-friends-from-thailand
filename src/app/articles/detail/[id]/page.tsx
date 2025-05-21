@@ -31,12 +31,7 @@ export default async function Page() {
   return (
     <>
       <div className="relative w-full aspect-[4/3] md:aspect-[16/9] max-h-[700px] min-h-64">
-        <Image
-          src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-          alt="img"
-          fill
-          className="object-cover w-full h-full"
-        />
+        <Image src="/images/test_headerDetail.png" alt="img" fill className="object-cover w-full h-full" />
         <div className="absolute inset-0 flex flex-col items-start md:items-center justify-end md:justify-center  text-white text-left bg-black/40 px-4 py-16 md:px-16 lg:px-56">
           <p className="md:hidden text-white bg-black rounded-md p-1 mb-2 text-sm">Entertainment</p>
           <h2 className="line-clamp-2 md:text-center">
@@ -73,12 +68,7 @@ export default async function Page() {
             in episode one.`}
           </p>
           <div className="overflow-hidden relative w-full aspect-[16/9] rounded-xl">
-            <Image
-              src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-              alt="img"
-              fill
-              className="object-cover"
-            />
+            <Image src="/images/test_imgDetail.png" alt="img" fill className="object-cover" />
           </div>
           <p className="!text-base !font-light">
             {`The Ratliff progeny look on in disbelief as Pam informs them of their villa's lack of Wi-Fi Fabio Lovino/HBO`}
@@ -122,12 +112,7 @@ export default async function Page() {
             </p>
           </div>
           <div className="overflow-hidden relative w-full aspect-[16/9] rounded-xl">
-            <Image
-              src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-              alt="img"
-              fill
-              className="object-cover"
-            />
+            <Image src="/images/test_imgDetail2.png" alt="img" fill className="object-cover" />
           </div>
           <p className="!text-base !font-light">
             {`The Ratliff progeny look on in disbelief as Pam informs them of their villa's lack of Wi-Fi Fabio Lovino/HBO`}
@@ -170,12 +155,7 @@ export default async function Page() {
               <Link key={i} href={"#"}>
                 <div className="py-4 flex space-x-4">
                   <div className="overflow-hidden relative aspect-[16/9] rounded-lg w-24 h-24">
-                    <Image
-                      src="https://s3-alpha-sig.figma.com/img/4a30/1254/0b9f66b88591a125796d1a77e275be3c?Expires=1746403200&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=fyHXEOCj6hmTfYxkUUV~An06Ywvx0tvl1McU-KShNSnWg1~hOAeN1j9~kJFXeyTzuMsrt7hxXpJKSzu3Ia5RB9BPm5HKPEhARoMOlOmn-HVAjGZ4DgWrGN5MKhtYLYhvCBrcWTkYW99uBk85A2BHLzlKnpgAszfiTtozUAb7BWLZKxNtvgE7EEOrcpTuKUCbSo5NHPFUvu6G7LW~Gg2u11RmSRDvIigEzkwOM9xU9NgbtWPguEgNMVjnt6LdINqF897asut73zR45TAKoNf8lhiSVnlfGSSK~6EztVB9GllJcdMNle-lEaWS-pxDxqD9lratLt~elRKUFXqyDrWYMQ__"
-                      alt="img"
-                      fill
-                      className="object-cover"
-                    />
+                    <Image src="/images/test_imgDetail2.png" alt="img" fill className="object-cover" />
                   </div>
                   <div className="space-y-1 grow">
                     <p className="text-white bg-black rounded-md p-1 text-xs w-fit">Entertainment</p>
@@ -193,7 +173,7 @@ export default async function Page() {
         classNames="max-h-[480px]"
         rounded={false}
         textPosition="left"
-        imageUrl="https://s3-alpha-sig.figma.com/img/1102/3bdc/52fab95707301aafd701bc1d422b562a?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=QXBf4kOtstYhixXVKvV-wLCdPtiWsVtLaLP5OXczFtCMVfzkiF1BK08~JnS0WpmvJ-80luNPk2PWsakQkoUY-N1AiU~q4fA~sNYSTeHo45vTFjs8oKtJqyS5-d-kX0kaB6sDkvpGK6W6LKMZafLFGtn0PNDaE54RfNYwRC1afUJHPwssFAu41Y3u3AW~CF-kY0VrnAQ59TugkudswO7Vp4XRwfRqI9ywhBRtOUujdRNMREXtAaWCeIo6pFxJ~P8Xy1vJIDuULl2rluTN1067RnXqcbA2vCeTGne07hcZcuenrE82ljHmJKKEbfhjVPhnYH1WhOq8BIyXxydaT1w1VA__"
+        imageUrl="/images/test_banner.jpg"
         title="Who can show you around better than a local?"
         buttonLabel="Let’s find yourss!"
       />
