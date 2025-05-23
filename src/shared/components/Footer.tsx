@@ -58,17 +58,17 @@ const Footer = () => {
     {
       head: "Work with us",
       items: [
-        { label: "สมัคร Local", href: "/apply-local" },
-        { label: "สมัคร Experience", href: "/apply-experience" },
+        { label: "สมัคร Local", href: "/local" },
+        { label: "สมัคร Experience", href: "/experience" },
         { label: "Become part of Grobal", href: "/become-part-of-grobal" },
-        { label: "สมัครงานกับเรา", href: "/careers" },
+        { label: "สมัครงานกับเรา", href: "/register" },
       ],
     },
     {
       head: "Company",
       items: [
         { label: "About us", href: "/about-us" },
-        { label: "Investors", href: "/investors" },
+        { label: "Investors", href: "/investor" },
         { label: "Support and Donation", href: "/support-and-donation" },
         { label: "Contact us", href: "/contact-us" },
       ],
@@ -112,6 +112,7 @@ const Footer = () => {
                     alt={data.title}
                     width={56}
                     height={56}
+                    priority={false}
                     className="object-contain rounded-l-xl"
                   />
                   <div className="ml-3 text-sm">

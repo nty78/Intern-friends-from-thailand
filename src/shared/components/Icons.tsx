@@ -22,7 +22,7 @@ const Icons: React.FC<IconProps> = ({ classNames, items, classButton }) => {
             classNames={`w-10 h-10 !p-0 ${classButton}`}
             icon={
               <div className="relative w-12 h-12">
-                <Image src={item.img} alt={item.alt} fill className="object-cover" />
+                <Image src={item.img} alt={item.alt} fill className="object-cover" priority={false} />
               </div>
             }
             shape="pill"

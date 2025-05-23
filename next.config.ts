@@ -6,8 +6,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   crossOrigin: 'anonymous',
   images: {
-    domains: ["s3-alpha-sig.figma.com", "i.pinimg.com", "images.unsplash.com", "www.biztrip.co.uk"],
+    domains: ['bestinter.s3.ap-southeast-1.amazonaws.com', "i.pinimg.com", "images.unsplash.com", "www.biztrip.co.uk", "d2hcphlb0pfq72.cloudfront.net"],
   },
+  env: {
+    API_BASE_URL: process.env.API_BASE_URL,
+  }
 };
 
 export default nextConfig;

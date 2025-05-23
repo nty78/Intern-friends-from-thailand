@@ -9,16 +9,33 @@ import { SwiperOptions } from "swiper/types";
 import SwiperComponent from "@/shared/components/Swiper";
 import Button from "@/shared/components/Button";
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
+import { ArticleFacade } from "@/services/facade/article.facade";
+import { formatDate } from "@/utils/dateUtil";
+import { CategoryFacade } from "@/services/facade/category.facade";
 
-type Article = {
-  url: string;
-  title: string;
-  description: string;
-  date: string;
+type FiltersType = {
+  field: string;
+  operator: string;
+  value: string;
+};
+
+type CategorySearchType = {
+  query: string;
+  searchFields: string[];
+  page: number;
+  limit: number;
+  filters: FiltersType[];
 };
 
 export default function Page() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [articles, setArticles] = useState<any[]>([]);
+  const [defaultArticles, setDefaultArticles] = useState<any[]>([]);
+  const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
+  const [articlePins, setArticlePins] = useState<any[]>([]);
+  const [categorys, setCategorys] = useState<any[]>([]);
+  const [overrideCategoryName, setOverrideCategoryName] = useState<string | null>(null);
+  const limit = 100;
   const searchRef = useRef<HTMLDivElement>(null);
   const configPreview = {
     slidesPerView: 1,
@@ -40,7 +57,7 @@ export default function Page() {
   } as SwiperOptions;
 
   const configChip = {
-    slidesPerView: 1,
+    slidesPerView: 10,
     spaceBetween: 10,
     breakpoints: {
       640: {
@@ -58,28 +75,11 @@ export default function Page() {
     },
   } as SwiperOptions;
 
-  const data: Article[] = [
-    {
-      url: "https://i.pinimg.com/474x/9b/aa/c0/9baac0a0297414a73189675fd8db448f.jpg",
-      title: "The White Lotus Season 1: Explaining Every Wellness Buzzword on the Show So Far",
-      description: "We're at a full-blown wellness resort this time around, and there are a few terms to know.",
-      date: "Mar 29, 2025",
-    },
-    {
-      url: "https://www.biztrip.co.uk/wp-content/uploads/2017/05/Business-Travel-Header-Image.jpg",
-      title: "The White Lotus Season 2: Explaining Every Wellness Buzzword on the Show So Far",
-      description: "We're at a full-blown wellness resort this time around, and there are a few terms to know.",
-      date: "Mar 30, 2025",
-    },
-    {
-      url: "https://www.biztrip.co.uk/wp-content/uploads/2017/05/Business-Travel-Header-Image.jpg",
-      title: "The White Lotus Season 3: Explaining Every Wellness Buzzword on the Show So Far",
-      description: "We're at a full-blown wellness resort this time around, and there are a few terms to know.",
-      date: "Mar 01, 2025",
-    },
-  ];
-
   useEffect(() => {
+    _searchArticle();
+    _searchArticlePins();
+    _searchCategory();
+
     const handleClickOutside = (event: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
         setIsSearchOpen(false);
@@ -91,9 +91,62 @@ export default function Page() {
     };
   }, []);
 
+  const _searchArticle = async () => {
+    const body: any = {
+      limit: limit,
+    };
+    const res = await ArticleFacade.search(body);
+    setArticles(res?.data?.data);
+    setDefaultArticles(res?.data?.data);
+  };
+
+  const _searchArticlePins = async () => {
+    const body: any = {
+      limit: limit,
+    };
+    const res = await ArticleFacade.searchPin(body);
+    setArticlePins(res?.data.data);
+  };
+
+  const _searchCategory = async () => {
+    const body: CategorySearchType = {
+      query: "",
+      searchFields: [],
+      page: 1,
+      limit: 10,
+      filters: [
+        {
+          field: "createdAt",
+          operator: "gte",
+          value: "2024-05-19T00:00:00.000Z",
+        },
+        {
+          field: "createdAt",
+          operator: "lte",
+          value: "2025-05-19T23:59:59.999Z",
+        },
+      ],
+    };
+
+    const res = await CategoryFacade.search(body);
+    setCategorys(res.data.data);
+  };
+
+  const handleCategoryClick = (category: any) => {
+    if (activeCategoryId === category.id) {
+      setArticles(defaultArticles);
+      setActiveCategoryId(null);
+      setOverrideCategoryName(null);
+    } else {
+      setArticles(category.articles || []);
+      setActiveCategoryId(category.id);
+      setOverrideCategoryName(category.name);
+    }
+  };
+
   return (
     <div>
-      <HeaderSections urls={data} config={configPreview} />
+      <HeaderSections urls={articlePins} config={configPreview} />
       <div className="container">
         <div>
           <div className="flex items-center" ref={searchRef}>
@@ -106,37 +159,39 @@ export default function Page() {
             <SwiperComponent
               className="swiper-chip"
               config={configChip}
-              slides={Array.from({ length: 9 }).map((_, i) => (
+              slides={categorys.map((category, i) => (
                 <div className="py-1" key={i}>
                   <Button
-                    classNames="max-w-31"
-                    label={<p className="line-clamp-1 !font-normal !text-sm">AWAKENING BANGKOK</p>}
-                    impact="outlined"
+                    classNames={`max-w-31`}
+                    label={<p className="line-clamp-1 !font-normal !text-sm">{category.name}</p>}
+                    impact={activeCategoryId === category.id ? "bold" : "outlined"}
                     size="small"
                     shape="pill"
-                    tone="light"
+                    tone={activeCategoryId === category.id ? "primary" : "light"}
+                    onClick={() => handleCategoryClick(category)}
                   />
                 </div>
               ))}
             />
+
             <div className="hidden lg:block grow pl-4">
               <Search classNames="flex-none" />
             </div>
           </div>
         </div>
         <div className="mt-8 grid lg:grid-cols-3 md:grid-cols-2 gap-4">
-          {Array.from({ length: 20 }).map((_, i) => (
+          {articles.map((article, i) => (
             <React.Fragment key={i}>
               <BlogCard
-                href={`articles/detail/${i.toString()}`}
+                href={article.slug ? `/articles/${article.slug}` : ""}
                 imageUrl={
-                  (i + 1) % 1 === 0
-                    ? "https://i.pinimg.com/474x/9b/aa/c0/9baac0a0297414a73189675fd8db448f.jpg"
-                    : "https://s3-alpha-sig.figma.com/img/a7ff/37a6/63683878654e07c2e1e519ed9102a855?Expires=1745193600&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=tgVSxoE37lzcNKP-zSX2WOUzGy5pqVOrv-pUBTaQZmWlyrvQ94~gKpJofdUSGCT4Aq-HKDRDZiOzjBDW8689Nb8BF0m51oV-D6tboyIHWs9qTpZSfrvYP2ZwMVx4N3eG1lDf7VA79e8OCjoomdyFl7hEV9ymvAYShGa3SbDiGrAGgt0nBCw1knRAQHMgnyXuOYeM00~JjvrnaCQJYDf1HlcgezRMPjD1q2CWDgBpnhADJQy8bFQd1k4PdgEXZNqXcs88t7rxZnxZMg9e3NUTiG9eXuv3Vdbm0fX3HK827NarvcLePavGX1ZBs7lRGRxvBYfUYUP6UloLtDi~ahwYcQ__"
+                  article?.articleCoverImage?.fileUrl
+                    ? article?.articleCoverImage?.fileUrl
+                    : "https://i.pinimg.com/474x/9b/aa/c0/9baac0a0297414a73189675fd8db448f.jpg"
                 }
-                category="Art & Cultures"
-                title="AWAKENING BANGKOK RETURNS TO PHRA NAKHON, NOV 8–1"
-                date="May 29, 2025"
+                category={overrideCategoryName ?? article?.articleCategory?.name}
+                title={article?.title}
+                date={article?.publishedAt ? formatDate(article.publishedAt, "MMM dd, yyyy") : "-"}
               />
               {(i + 1) % 9 === 0 && (
                 <div className="lg:col-span-3 md:col-span-2 pt-10 pb-14 last:pb-0 px-">

@@ -20,11 +20,11 @@ function Header() {
     <div className="bg-primary py-2 h-20 px-6">
       <div className="relative h-full max-w-7xl mx-auto flex grow items-center justify-between">
         <div className="block md:hidden relative w-[80px] h-[50px]">
-          <Image src="/logo_mobile.svg" alt="logo" fill className="object-contain" />
+          <Image src="/logo_mobile.svg" alt="logo" fill className="object-contain" priority={false} />
         </div>
         <div className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
           <div className="relative w-[300px] h-[50px]">
-            <Image src="/logo.svg" alt="logo" fill className="object-contain" />
+            <Image src="/logo.svg" alt="logo" fill className="object-contain" priority={false} />
           </div>
         </div>
         <Icons items={platforms} />

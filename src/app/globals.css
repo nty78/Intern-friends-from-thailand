@@ -141,6 +141,7 @@ p {
   [&_.swiper-button-next]:!top-[calc(50%_-_-14px)]
   after:content-['']
   /* after:absolute */
+  
   border-r
   border-gray-300
   after:top-0
@@ -152,3 +153,14 @@ p {
   after:z-[1]
   [&_.swiper-slide]:!w-fit;
 }
+
+/* Hide scrollbar across all major browsers */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
