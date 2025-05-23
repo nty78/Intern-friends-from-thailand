@@ -1,46 +1,37 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Button from "@/shared/components/Button";
-import ContactForm from "@/shared/components/Contact_from";
+import ContactForm from "@/shared/components/Contact_from"; // ชื่อไฟล์ Contact_from หรือ ContactForm?
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 
 function Page() {
+  const [showPopup, setShowPopup] = useState(false);
+
   const imageContact = {
-    img: "/people/3.jpg",
-    headContact: "ไม่ต้องห่วง เราได้เตรียมเครื่องมือให้คุณ พร้อมแล้ว และหากคุณยังไม่มีไอเดีย เราจะช่วยให้ไอเดียคุณเอง",
-    supContact: "เพียงแค่คุณ พูดภาษาต่างประเทศได้ ชอบแชร์มุมมอง และ ประสบการณ์ต่างๆ ให้ผู้คน"
+    img: "/people/2.svg",
+    headContact:
+      "ไม่ต้องห่วง เราได้เตรียมเครื่องมือให้คุณ พร้อมแล้ว และหากคุณยังไม่มีไอเดีย เราจะช่วยให้ไอเดียคุณเอง",
+    supContact:
+      "เพียงแค่คุณ พูดภาษาต่างประเทศได้ ชอบแชร์มุมมอง และ ประสบการณ์ต่างๆ ให้ผู้คน",
   };
 
-  // const icon = (
-  //   <div className="flex items-center justify-center w-10 h-10 bg-black rounded-full relative translate-x-6">
-  //     <svg
-  //       xmlns="http://www.w3.org/2000/svg"
-  //       width="20"
-  //       height="20"
-  //       viewBox="0 0 24 24"
-  //       fill="none"
-  //     >
-  //       <path
-  //         d="M7.146 7.146a.75.75 0 0 1 1.061 0l8.5 8.5a.75.75 0 1 1-1.06 1.061l-8.5-8.5a.75.75 0 0 1 0-1.06z"
-  //         fill="#ffffff"
-  //       />
-  //       <path
-  //         d="M16.177 6.427a.75.75 0 0 1 .75.75v9a.75.75 0 0 1-.75.75h-9a.75.75 0 0 1 0-1.5h8.25v-8.25a.75.75 0 0 1 .75-.75z"
-  //         fill="#ffffff"
-  //       />
-  //     </svg>
-  //   </div>
-  // );
+  const openPopup = () => {
+    setShowPopup(true);
+  };
+
+  const closePopup = () => {
+    setShowPopup(false);
+  };
 
   return (
     <div className="flex flex-col items-center w-full">
       {/* Header Section */}
       <div
         className="relative flex flex-col items-center justify-center w-full bg-cover bg-center bg-no-repeat text-center text-white py-20 md:py-28"
-        style={{ backgroundImage: "url('/people/1.svg')", minHeight: "500px" }}
+        style={{ backgroundImage: "url('/people/4.svg')", minHeight: "500px" }}
       >
-        <div className="absolute inset-0 bg-black/40 z-10"></div>
+        <div className="absolute inset-0 z-10"></div>
 
         <div className="relative z-20 flex flex-col items-center gap-8 md:gap-16 px-4 md:px-0">
           <h1 className="text-4xl md:text-6xl font-extrabold leading-none font-title">
@@ -63,7 +54,7 @@ function Page() {
               </span>
             }
             iconPosition="right"
-            onClick={() => console.log("Button clicked!")}
+            onClick={openPopup}
           />
         </div>
       </div>
@@ -87,31 +78,25 @@ function Page() {
       </div>
 
       {/* Contact Form Section */}
-      <div className="flex flex-col md:flex-row w-full bg-primary py-10 md:py-20 px-6 md:px-32">
-        <div className="hidden md:block items-center justify-center mx-auto">
-          <ContactForm data={imageContact} />
-        </div>
-
-        <div className="block md:hidden px-4 ">
-
-          {/* ปุ่มน้ำเงิน ข้อความขาว */}
-          <Button
-            label="สมัครเลย "
-            size="medium"
-            classNames="bg-white text-primary !hover:bg-back pr-0 flex items-center "
-            shape="pill"
-            tone="light"
-            impact="outlined"
-            icon={
-              <span className="flex items-center justify-center w-[40px] h-[40px] bg-black rounded-full">
-                <ArrowUpRightIcon className="h-6 w-6" />
-              </span>
-            }
-            iconPosition="right"
-            onClick={() => console.log("Button clicked!")}
-          />
-        </div>
+      <div className="bg-primary w-full mx-auto py-28 px-4">
+        <ContactForm data={imageContact} />
       </div>
+
+      {/* Popup Modal */}
+      {showPopup && (
+        <div
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50"
+          onClick={closePopup}
+        >
+          <div
+            className="bg-white rounded-[40px] max-w-[1200px] w-full max-h-[90vh] overflow-auto"
+            onClick={(e) => e.stopPropagation()} // ป้องกันการปิดเมื่อคลิกใน modal
+          >
+      
+            <ContactForm data={imageContact} />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
