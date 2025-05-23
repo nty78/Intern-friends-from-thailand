@@ -4,6 +4,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import Button from "@/shared/components/Button";
 import TextField from "@mui/material/TextField";
 import Image from "next/image";
+import { AuthFacade } from "@/services/facade/auth.facade";
 
 interface FormData {
   fullName: string;
@@ -94,7 +95,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ data }) => {
     } else {
       console.error("Geolocation is not supported by this browser.");
     }
-  }, []);
+  }, [ip]);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -132,19 +133,6 @@ const ContactForm: React.FC<ContactFormProps> = ({ data }) => {
       return;
     }
 
-    const locationObject = (() => {
-      if (!location) return null;
-      const parts = location.split(",");
-      if (parts.length !== 2) return null;
-      return {
-        lat: parseFloat(parts[0].trim()),
-        lng: parseFloat(parts[1].trim()),
-      };
-    })();
-
-    console.log("IP:", ip);
-    console.log("Location (lat,lng):", location);
-
     const payload = {
       title: "local",
       type: formData.localTypes, // เป็น array ของ string
@@ -162,34 +150,23 @@ const ContactForm: React.FC<ContactFormProps> = ({ data }) => {
     };
 
     try {
-      const response = await fetch(
-        "https://fft-dev.absolute.co.th:8080/api/auth/experience",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(payload),
+      await AuthFacade.create(payload).then((res) => {
+        if (res) {
+          alert("ส่งข้อมูลสำเร็จ!");
+          setFormData({
+            fullName: "",
+            email: "",
+            phone: "",
+            address: "",
+            description: "",
+            localTypes: [],
+            facebook: "",
+            instagram: "",
+            tiktok: "",
+            youtube: "",
+          });
         }
-      );
-
-      if (!response.ok) {
-        throw new Error("ส่งข้อมูลล้มเหลว");
-      }
-
-      alert("ส่งข้อมูลสำเร็จ!");
-      setFormData({
-        fullName: "",
-        email: "",
-        phone: "",
-        address: "",
-        description: "",
-        localTypes: [],
-        facebook: "",
-        instagram: "",
-        tiktok: "",
-        youtube: "",
-      });
+      })
     } catch (error) {
       alert("เกิดข้อผิดพลาดในการส่งข้อมูล");
       console.error(error);
