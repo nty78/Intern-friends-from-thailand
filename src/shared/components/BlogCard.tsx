@@ -28,6 +28,8 @@ const BlogCard: React.FC<BlogCardProps> = ({ imageUrl, category, title, date, cl
           src={imageUrl}
           alt={title}
           fill
+          priority={false}
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover group-hover:scale-125 transition-all duration-500"
         />
         <div
@@ -36,6 +38,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ imageUrl, category, title, date, cl
           {category}
         </div>
       </div>
+
       <div className="py-2">
         <p className="!text-sm md:!text-base lg:!text-lg !font-bold mb-2 line-clamp-2">{title}</p>
         <p className="!text-xs md:!text-sm text-gray-500">{date}</p>
