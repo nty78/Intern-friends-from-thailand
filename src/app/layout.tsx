@@ -3,6 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/shared/components/Footer";
 import Header from "@/shared/components/Header";
+import store from "@/redux/store";
+import { Provider } from "react-redux";
+import ScrollToTopFab from "@/shared/components/ScrollToTopFab";
+import ScrollToTopOnRouteChange from "@/shared/components/ScrollToTopOnRouteChange";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,12 +32,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // <Provider store={store}>
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <Header />
-        {children}
-        <Footer />
+        <ScrollToTopOnRouteChange>
+          <Header />
+          {children}
+          <ScrollToTopFab />
+          <Footer />
+        </ScrollToTopOnRouteChange>
       </body>
     </html>
+    // </Provider>
   );
 }
