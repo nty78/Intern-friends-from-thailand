@@ -11,7 +11,7 @@ import Button from "@/shared/components/Button";
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import { ArticleFacade } from "@/services/facade/article.facade";
 import { formatDate } from "@/utils/dateUtil";
-import { CategoryFacade } from "@/services/facade/category.facade";
+import { useWindowWidth } from "@/hook/useWindowWidth";
 
 type FiltersType = {
   field: string;
@@ -35,6 +35,8 @@ export default function Page() {
   const [articlePins, setArticlePins] = useState<any[]>([]);
   const [categorys, setCategorys] = useState<any[]>([]);
   const [overrideCategoryName, setOverrideCategoryName] = useState<string | null>(null);
+  const width = useWindowWidth();
+  const isMobile = width < 768;
   const limit = 100;
   const searchRef = useRef<HTMLDivElement>(null);
   const configPreview = {
@@ -128,7 +130,7 @@ export default function Page() {
       ],
     };
 
-    const res = await CategoryFacade.search(body);
+    const res = await ArticleFacade.searchCategory(body);
     setCategorys(res.data.data);
   };
 
@@ -148,9 +150,9 @@ export default function Page() {
     <div>
       <HeaderSections urls={articlePins} config={configPreview} />
       <div className="container">
-        <div>
+        <div className="sticky top-0 z-10 bg-white py-6">
           <div className="flex items-center" ref={searchRef}>
-            {isSearchOpen === false && <h2>Recent Articles</h2>}
+            {isSearchOpen === false && <h5>Recent Articles</h5>}
             <div className="flex lg:hidden w-fit grow justify-end">
               <Search classNames="flex-none" icon={true} isOpen={isSearchOpen} setIsOpen={setIsSearchOpen} />
             </div>
@@ -163,7 +165,7 @@ export default function Page() {
                 <div className="py-1" key={i}>
                   <Button
                     classNames={`max-w-31`}
-                    label={<p className="line-clamp-1 !font-normal !text-sm">{category.name}</p>}
+                    label={<p className="footnote line-clamp-1 text-black">{category.name}</p>}
                     impact={activeCategoryId === category.id ? "bold" : "outlined"}
                     size="small"
                     shape="pill"
@@ -185,21 +187,19 @@ export default function Page() {
               <BlogCard
                 href={article.slug ? `/articles/${article.slug}` : ""}
                 imageUrl={
-                  article?.articleCoverImage?.fileUrl
-                    ? article?.articleCoverImage?.fileUrl
-                    : "https://i.pinimg.com/474x/9b/aa/c0/9baac0a0297414a73189675fd8db448f.jpg"
+                  isMobile ? article?.articleCoverImage?.imageThumbnailUrls : article?.articleCoverImage?.fileUrl
                 }
                 category={overrideCategoryName ?? article?.articleCategory?.name}
                 title={article?.title}
                 date={article?.publishedAt ? formatDate(article.publishedAt, "MMM dd, yyyy") : "-"}
               />
               {(i + 1) % 9 === 0 && (
-                <div className="lg:col-span-3 md:col-span-2 pt-10 pb-14 last:pb-0 px-">
+                <div className="lg:col-span-3 md:col-span-2 pt-10 pb-14 last:pb-0">
                   <Banner
                     imageUrl="/images/test_banner.jpg"
                     title="Who can show you around better than a local?"
                     buttonLabel="Let’s find yours"
-                    icon={<ArrowUpRightIcon className="h-8 w-8 stroke-3" />}
+                    icon={<ArrowUpRightIcon className="h-6 w-6 stroke-3" />}
                   />
                 </div>
               )}
@@ -208,7 +208,7 @@ export default function Page() {
         </div>
       </div>
       <Banner
-        icon={<ArrowUpRightIcon className="h-8 w-8 stroke-3" />}
+        icon={<ArrowUpRightIcon className="h-6 w-6 stroke-3" />}
         classNames="max-h-[480px]"
         rounded={false}
         textPosition="left"

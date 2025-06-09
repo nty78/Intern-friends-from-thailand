@@ -1,34 +1,37 @@
 "use client";
 import React from "react";
 import Icons from "./Icons";
-import Image from "next/image";
+import ImageComponent from "./Image";
+import Link from "next/link";
+import { Menus } from "@/constants/menu";
 
-type Platform = {
+type PlatformType = {
   alt: string;
   link: string;
   img: string;
 };
 
 function Header() {
-  const platforms: Platform[] = [
+  const platforms: PlatformType[] = [
     { alt: "Instagram", link: "", img: "/icons/header/Instagram.svg" },
     { alt: "Youtube", link: "", img: "/icons/header/Youtube.svg" },
     { alt: "Tiktok", link: "", img: "/icons/header/Tiktok.svg" },
   ];
 
   return (
-    <div className="bg-primary py-2 h-20 px-6">
-      <div className="relative h-full max-w-7xl mx-auto flex grow items-center justify-between">
-        <div className="block md:hidden relative w-[80px] h-[50px]">
-          <Image src="/logo_mobile.svg" alt="logo" fill className="object-contain" priority={false} />
-        </div>
-        <div className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <div className="relative w-[300px] h-[50px]">
-            <Image src="/logo.svg" alt="logo" fill className="object-contain" priority={false} />
+    <>
+      <div className="bg-primary py-2 h-20 px-6">
+        <div className="relative h-full max-w-7xl mx-auto flex grow items-center justify-between">
+          <div className="block md:hidden relative w-[80px] h-[50px]">
+            <ImageComponent src="/logo_mobile.svg" alt="logo_mobile" classNames="bject-contain" />
           </div>
-        </div>
-        <Icons items={platforms} />
-        {/* <div className="hidden md:flex space-x-2.5">
+          <div className="hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div className="relative w-[300px] h-[50px]">
+              <ImageComponent src="/logo.svg" alt="logo" classNames="bject-contain" />
+            </div>
+          </div>
+          <Icons items={platforms} classNames="!space-x-3.5" />
+          {/* <div className="hidden md:flex space-x-2.5">
           <Button label="SIGN UP" impact="bold" size="medium" shape="pill" tone="white" classNames={"text-primary"} />
           <Button
             label="LOG IN"
@@ -59,8 +62,16 @@ function Header() {
             }
           />
         </div> */}
+        </div>
       </div>
-    </div>
+      <div className="bg-gray-50 h-16 divide-x flex py-5 justify-center">
+        {Menus.map((menu, i) => (
+          <Link key={i} href={menu.href} className="body !font-bold px-6 hover:text-primary">
+            {menu.label}
+          </Link>
+        ))}
+      </div>
+    </>
   );
 }
 

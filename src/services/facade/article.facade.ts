@@ -29,4 +29,11 @@ export const ArticleFacade = {
             body: JSON.stringify(request),
         });
     },
+
+    async searchCategory(request: any) {
+        return fetchData(`${PATH}/category/search`, {
+            method: "POST",
+            body: JSON.stringify(request),
+        });
+    },
 }
