@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { TextField, MenuItem, TextFieldProps } from "@mui/material";
-import { LocalGuideFacade } from "@/services/facade/local.facade";
 
 const RoundedTextField = (props: TextFieldProps) => (
   <TextField
@@ -37,6 +36,7 @@ const RoundedTextField = (props: TextFieldProps) => (
 );
 
 function Page({ openPopup }: { openPopup: () => void }) {
+  // === ตัวแปร State และ Constant ทั้งหมด ===
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -55,56 +55,6 @@ function Page({ openPopup }: { openPopup: () => void }) {
   });
 
   const [provinces, setProvinces] = useState<string[]>([]);
-
-  useEffect(() => {
-    const fetchProvinces = async () => {
-      try {
-        const res = await fetch(
-          "https://raw.githubusercontent.com/earthchie/jquery.Thailand.js/master/jquery.Thailand.js/database/raw_database/raw_database.json"
-        );
-        const data = await res.json();
-        const provinceSet = new Set<string>();
-        data.forEach((item: any) => {
-          if (item?.province) {
-            provinceSet.add(item.province.trim());
-          }
-        });
-        setProvinces(Array.from(provinceSet).sort());
-      } catch (err) {
-        console.error("Failed to fetch provinces:", err);
-      }
-    };
-
-    fetchProvinces();
-  }, []);
-
-  const updateSocial = (key: keyof typeof form.socials, value: string) => {
-    setForm((prev) => ({
-      ...prev,
-      socials: {
-        ...prev.socials,
-        [key]: value,
-      },
-    }));
-  };
-
-  const toggleRole = (role: string) => {
-    setForm((prevForm) => {
-      const updatedRoles = { ...prevForm.roles };
-      if (role in updatedRoles) {
-        // ยกเลิกการเลือก
-        delete updatedRoles[role];
-      } else {
-        // เลือกเพิ่ม
-        updatedRoles[role] = true;
-      }
-
-      return {
-        ...prevForm,
-        roles: updatedRoles,
-      };
-    });
-  };
 
   const rolesList = [
     "Professional Tour guide (ไกด์นำเที่ยว)",
@@ -125,15 +75,14 @@ function Page({ openPopup }: { openPopup: () => void }) {
     youtube: "/icons/youtube.svg",
   };
 
-  // ตัวอย่างแมปชื่อ role กับ path รูป
   const roleIcons: Record<string, string> = {
     "Professional Tour guide (ไกด์นำเที่ยว)": "/images/local/1.png",
     "Travel buddy (เพื่อนเที่ยว)": "/images/local/2.png",
     "Driver (คนขับรถ)": "/images/local/4.png",
-    "Photography / Videography (ช่างภาพ)": "/images/local/3.png", // แมปกับ Photographer เดิม
-    "Interpreters (ล่ามแปลภาษา)": "/images/local/5.png", // แมปกับ Translator เดิม
+    "Photography / Videography (ช่างภาพ)": "/images/local/3.png",
+    "Interpreters (ล่ามแปลภาษา)": "/images/local/5.png",
     "Shopping (Scouting) Assistance (ผู้ช่วยในการหาสินค้า)":
-      "/images/local/6.png", // คุณสามารถใส่ภาพใหม่ตามต้องการ
+      "/images/local/6.png",
     "Travel Assistance": "/images/local/7.png",
     "ETC. / อื่นๆ": "/images/local/8_2.png",
   };
@@ -168,6 +117,56 @@ function Page({ openPopup }: { openPopup: () => void }) {
     { key: "tiktok", label: "Tiktok Channel", icon: socialIcons.tiktok },
   ];
 
+  // === useEffect ===
+  useEffect(() => {
+    const fetchProvinces = async () => {
+      try {
+        const res = await fetch(
+          "https://raw.githubusercontent.com/earthchie/jquery.Thailand.js/master/jquery.Thailand.js/database/raw_database/raw_database.json"
+        );
+        const data = await res.json();
+        const provinceSet = new Set<string>();
+        data.forEach((item: any) => {
+          if (item?.province) {
+            provinceSet.add(item.province.trim());
+          }
+        });
+        setProvinces(Array.from(provinceSet).sort());
+      } catch (err) {
+        console.error("Failed to fetch provinces:", err);
+      }
+    };
+
+    fetchProvinces();
+  }, []);
+
+  // === Functions ===
+  const updateSocial = (key: keyof typeof form.socials, value: string) => {
+    setForm((prev) => ({
+      ...prev,
+      socials: {
+        ...prev.socials,
+        [key]: value,
+      },
+    }));
+  };
+
+  const toggleRole = (role: string) => {
+    setForm((prevForm) => {
+      const updatedRoles = { ...prevForm.roles };
+      if (role in updatedRoles) {
+        delete updatedRoles[role];
+      } else {
+        updatedRoles[role] = true;
+      }
+
+      return {
+        ...prevForm,
+        roles: updatedRoles,
+      };
+    });
+  };
+
   const handleSubmit = async () => {
     if (
       !form.firstName ||
@@ -179,10 +178,8 @@ function Page({ openPopup }: { openPopup: () => void }) {
       return;
     }
 
-    // แปลง roles object เป็น array ตาม API ตัวอย่าง (ชื่อ role อาจต้องแมปด้วยถ้าต่างกัน)
     const selectedTypes = Object.keys(form.roles);
 
-    // แปลง social keys จาก form.socials ไปเป็น key ที่ API ต้องการ (fb, ig, line, tiktok, youtube)
     const social = {
       line: form.socials.line || "",
       facebook: form.socials.facebook || "",
@@ -191,17 +188,14 @@ function Page({ openPopup }: { openPopup: () => void }) {
       tiktok: form.socials.tiktok || "",
     };
 
-    // ตัวอย่างหาค่า ip และ location แบบง่าย ๆ (ต้องปรับจริงตาม backend หรือ api ภายนอก)
     let ip = "";
     let location = "";
 
     try {
-      // ตัวอย่าง fetch ip จาก service ภายนอก (สามารถเปลี่ยนหรือข้ามก็ได้)
       const ipRes = await fetch("https://api.ipify.org?format=json");
       const ipData = await ipRes.json();
       ip = ipData.ip || "";
 
-      // ตัวอย่าง fetch location จาก ip ด้วย ip-api.com (อาจใช้บริการอื่น)
       const locRes = await fetch(`http://ip-api.com/json/${ip}`);
       const locData = await locRes.json();
       if (locData.status === "success") {

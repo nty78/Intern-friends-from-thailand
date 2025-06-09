@@ -1,11 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import InvestmentForm from "@/shared/components/InvestmentForm";
-import { useEffect, useRef, useState } from "react";
 
 function Page() {
+  // ⬆️ ตัวแปรอยู่บนสุด
   const timeline2Ref = useRef<HTMLDivElement>(null);
   const timeline3Ref = useRef<HTMLDivElement>(null);
 
@@ -13,6 +13,7 @@ function Page() {
     "none" | "timeline2" | "timeline3"
   >("none");
 
+  // ⬆️ useEffect อยู่กลาง
   useEffect(() => {
     window.addEventListener("scroll", () => {
       const y = window.scrollY;
@@ -24,13 +25,11 @@ function Page() {
         const pointTop = rect.top + window.scrollY - 130;
         const pointHeight = point.offsetHeight;
 
-        // คำนวณเปอร์เซ็นต์การ scroll ภายใน scroll-point
         const scrollPercent = Math.min(
           Math.max(((scrollY - pointTop) / pointHeight) * 100, 0),
           100
         );
 
-        // ปรับความสูงของ road เป็นเปอร์เซ็นต์
         road.style.height = `${scrollPercent}%`;
       }
 
@@ -47,7 +46,7 @@ function Page() {
 
     const options = {
       root: null,
-      rootMargin: "-50% 0px -50% 0px", // focus ที่กลางจอ
+      rootMargin: "-50% 0px -50% 0px",
       threshold: 0,
     };
 

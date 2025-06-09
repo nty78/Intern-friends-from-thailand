@@ -56,6 +56,39 @@ function Page({ openPopup }: { openPopup: () => void }) {
   });
 
   const [provinces, setProvinces] = useState<string[]>([]);
+  const experienceSectionRef = useRef<HTMLDivElement>(null);
+
+  const rolesList = [
+    "Professional Tour guide (ไกด์นำเที่ยว)",
+    "Travel buddy (เพื่อนเที่ยว)",
+    "Driver (คนขับรถ)",
+    "Photography / Videography (ช่างภาพ)",
+    "Interpreters (ล่ามแปลภาษา)",
+    "Shopping (Scouting) Assistance (ผู้ช่วยในการหาสินค้)",
+    "Travel Assistance",
+    "ETC. / อื่นๆ",
+  ];
+
+  const socialIcons: Record<string, string> = {
+    facebook: "/icons/facebook.svg",
+    instagram: "/icons/instagram.svg",
+    line: "/icons/line.png",
+    tiktok: "/icons/tiktok.svg",
+    youtube: "/icons/youtube.svg",
+  };
+
+  const socialOrder: {
+    key: keyof typeof form.social;
+    label: string;
+    icon: string;
+  }[] = [
+    { key: "line", label: "Line", icon: socialIcons.line },
+    { key: "facebook", label: "Facebook Page", icon: socialIcons.facebook },
+    { key: "instagram", label: "Instagram", icon: socialIcons.instagram },
+    { key: "youtube", label: "Youtube Channel", icon: socialIcons.youtube },
+    { key: "tiktok", label: "Tiktok Channel", icon: socialIcons.tiktok },
+  ];
+
 
   useEffect(() => {
     const fetchProvinces = async () => {
@@ -103,39 +136,6 @@ function Page({ openPopup }: { openPopup: () => void }) {
       };
     });
   };
-
-  const rolesList = [
-    "Professional Tour guide (ไกด์นำเที่ยว)",
-    "Travel buddy (เพื่อนเที่ยว)",
-    "Driver (คนขับรถ)",
-    "Photography / Videography (ช่างภาพ)",
-    "Interpreters (ล่ามแปลภาษา)",
-    "Shopping (Scouting) Assistance (ผู้ช่วยในการหาสินค้)",
-    "Travel Assistance",
-    "ETC. / อื่นๆ",
-  ];
-
-  const socialIcons: Record<string, string> = {
-    facebook: "/icons/facebook.svg",
-    instagram: "/icons/instagram.svg",
-    line: "/icons/line.png",
-    tiktok: "/icons/tiktok.svg",
-    youtube: "/icons/youtube.svg",
-  };
-
-  const socialOrder: {
-    key: keyof typeof form.social;
-    label: string;
-    icon: string;
-  }[] = [
-    { key: "line", label: "Line", icon: socialIcons.line },
-    { key: "facebook", label: "Facebook Page", icon: socialIcons.facebook },
-    { key: "instagram", label: "Instagram", icon: socialIcons.instagram },
-    { key: "youtube", label: "Youtube Channel", icon: socialIcons.youtube },
-    { key: "tiktok", label: "Tiktok Channel", icon: socialIcons.tiktok },
-  ];
-
-  const experienceSectionRef = useRef<HTMLDivElement>(null);
 
   const scrollToExperience = () => {
     experienceSectionRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -200,7 +200,6 @@ function Page({ openPopup }: { openPopup: () => void }) {
       if (!res.ok) throw new Error(`Server error: ${res.status}`);
 
       alert("ส่งใบสมัครเรียบร้อยแล้ว ขอบคุณครับ!");
-      console.log(await res.json());
 
       setForm({
         firstName: "",
