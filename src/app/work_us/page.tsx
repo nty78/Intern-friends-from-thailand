@@ -4,6 +4,7 @@ import React from "react";
 import Button from "@/shared/components/Button";
 import Image from "next/image";
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
+import ImageComponent from "@/shared/components/Image";
 
 function Page() {
   const jobPositions = [
@@ -144,10 +145,10 @@ function Page() {
         >
           {/* ✅ Responsive Image */}
           <div className="w-full h-auto flex items-center justify-center">
-            <img
+            <ImageComponent
               src={item.img}
               alt={item.title}
-              className="w-auto max-w-[180px] sm:max-w-[200px] md:max-w-[220px] max-h-[180px] object-contain"
+              classNames="w-auto max-w-[180px] sm:max-w-[200px] md:max-w-[220px] max-h-[180px] object-contain"
             />
           </div>
 

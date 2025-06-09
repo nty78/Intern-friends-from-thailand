@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { TextField, MenuItem, TextFieldProps } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import { experinceFacade } from "@/services/facade/experience.facade";
 
 const RoundedTextField = (props: TextFieldProps) => (
   <TextField
@@ -37,7 +36,7 @@ const RoundedTextField = (props: TextFieldProps) => (
   />
 );
 
-function Page({ openPopup }: { openPopup: () => void }) {
+function Page() {
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -57,17 +56,6 @@ function Page({ openPopup }: { openPopup: () => void }) {
 
   const [provinces, setProvinces] = useState<string[]>([]);
   const experienceSectionRef = useRef<HTMLDivElement>(null);
-
-  const rolesList = [
-    "Professional Tour guide (ไกด์นำเที่ยว)",
-    "Travel buddy (เพื่อนเที่ยว)",
-    "Driver (คนขับรถ)",
-    "Photography / Videography (ช่างภาพ)",
-    "Interpreters (ล่ามแปลภาษา)",
-    "Shopping (Scouting) Assistance (ผู้ช่วยในการหาสินค้)",
-    "Travel Assistance",
-    "ETC. / อื่นๆ",
-  ];
 
   const socialIcons: Record<string, string> = {
     facebook: "/icons/facebook.svg",
@@ -120,21 +108,6 @@ function Page({ openPopup }: { openPopup: () => void }) {
         [key]: value,
       },
     }));
-  };
-
-  const toggleRole = (role: string) => {
-    setForm((prevForm) => {
-      const updatedRoles = { ...prevForm.roles };
-      if (role in updatedRoles) {
-        delete updatedRoles[role];
-      } else {
-        updatedRoles[role] = true;
-      }
-      return {
-        ...prevForm,
-        roles: updatedRoles,
-      };
-    });
   };
 
   const scrollToExperience = () => {
