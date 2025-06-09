@@ -9,7 +9,7 @@ import { AuthFacade } from "@/services/facade/auth.facade";
 interface FormData {
   fullName: string;
   email: string;
-  phone: string;
+  country: string;
   address: string;
   description: string;
   localTypes: string[]; // จะเก็บค่า label แบบเต็ม
@@ -32,7 +32,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ data }) => {
   const [formData, setFormData] = useState<FormData>({
     fullName: "",
     email: "",
-    phone: "",
+    country: "",
     address: "",
     description: "",
     localTypes: [],
@@ -124,7 +124,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ data }) => {
       alert("กรุณาเลือกประเภทของ Local อย่างน้อย 1 รายการ");
       return;
     }
-    if (!formData.phone.trim()) {
+    if (!formData.country.trim()) {
       alert("กรุณากรอกเบอร์โทรศัพท์");
       return;
     }
@@ -138,7 +138,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ data }) => {
       type: formData.localTypes, // เป็น array ของ string
       name: formData.fullName,
       email: formData.email,
-      call: formData.phone,
+      call: formData.country,
       county: formData.address,
       description: formData.description,
       facebook: formData.facebook,
@@ -156,7 +156,7 @@ const ContactForm: React.FC<ContactFormProps> = ({ data }) => {
           setFormData({
             fullName: "",
             email: "",
-            phone: "",
+            country: "",
             address: "",
             description: "",
             localTypes: [],
