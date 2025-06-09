@@ -16,7 +16,6 @@ services:
         max-size: "10m"
         max-file: "7"
     restart: always
-
 networks:
   fft-network:
     name: fft-network
