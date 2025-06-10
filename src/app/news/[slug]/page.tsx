@@ -37,7 +37,7 @@ export default function Page({ params }: { params: Promise<{ slug: string }> }) 
     });
 
     setDetailHtml(doc.body.innerHTML);
-  }, [data?.detail, data?.articleContentImages]);
+  }, [data?.detail, data?.newsContentImages]);
 
   const _getNews = async (slug: string) => {
     const res = await NewsFacade.get(slug);

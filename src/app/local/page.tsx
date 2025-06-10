@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { TextField, MenuItem, TextFieldProps } from "@mui/material";
+import ImageComponent from "@/shared/components/Image";
 
 const RoundedTextField = (props: TextFieldProps) => (
   <TextField
@@ -35,7 +36,7 @@ const RoundedTextField = (props: TextFieldProps) => (
   />
 );
 
-function Page({ openPopup }: { openPopup: () => void }) {
+function Page() {
   // === ตัวแปร State และ Constant ทั้งหมด ===
   const [form, setForm] = useState({
     firstName: "",
@@ -329,24 +330,24 @@ function Page({ openPopup }: { openPopup: () => void }) {
             {/* Images */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 md:gap-10 lg:gap-[105px] items-center justify-items-center w-full max-w-6xl">
               <div className="w-[180px] sm:w-[160px] md:w-[200px] lg:w-[220px]">
-                <img
+                <ImageComponent
                   src="/images/local/asset1.png"
                   alt="Local 1"
-                  className="w-full h-auto object-contain"
+                  classNames="w-full h-auto object-contain"
                 />
               </div>
               <div className="w-[220px] sm:w-[200px] md:w-[280px] lg:w-[340px]">
-                <img
+                <ImageComponent
                   src="/images/local/asset2.png"
                   alt="Local 2"
-                  className="w-full h-auto object-contain"
+                  classNames="w-full h-auto object-contain"
                 />
               </div>
               <div className="w-[180px] sm:w-[160px] md:w-[200px] lg:w-[220px]">
-                <img
+                <ImageComponent
                   src="/images/local/asset3.png"
                   alt="Local 3"
-                  className="w-full h-auto object-contain"
+                  classNames="w-full h-auto object-contain"
                 />
               </div>
             </div>
@@ -367,12 +368,10 @@ function Page({ openPopup }: { openPopup: () => void }) {
         <p className="text-center text-[24px] font-medium mt-4 leading-relaxed mb-[64px]">
           และไม่ต้องห่วง หากคุณติดปัญหาใดๆ <br />
           ส่งใบสมัครมาก่อน เราจะช่วยคุณเอง
-          <Image
+          <ImageComponent
             src="/images/local/smile.svg"
             alt="smile"
-            width={24}
-            height={24}
-            className="inline ml-2"
+            classNames="inline ml-2 w-6 h-6"
           />
         </p>
 

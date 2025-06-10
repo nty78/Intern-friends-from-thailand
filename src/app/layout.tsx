@@ -3,8 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/shared/components/Footer";
 import Header from "@/shared/components/Header";
-import store from "@/redux/store";
-import { Provider } from "react-redux";
 import ScrollToTopFab from "@/shared/components/ScrollToTopFab";
 import ScrollToTopOnRouteChange from "@/shared/components/ScrollToTopOnRouteChange";
 
