@@ -3,20 +3,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import InvestmentForm from "@/shared/components/InvestmentForm";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 function Page() {
   // ⬆️ ตัวแปรอยู่บนสุด
   const timeline2Ref = useRef<HTMLDivElement>(null);
   const timeline3Ref = useRef<HTMLDivElement>(null);
 
-  const [activeTimeline, setActiveTimeline] = useState<
-    "none" | "timeline2" | "timeline3"
-  >("none");
+  const [activeTimeline] = useState<"none" | "timeline2" | "timeline3">("none");
 
   // ⬆️ useEffect อยู่กลาง
   useEffect(() => {
-    window.addEventListener("scroll", () => {
-      const y = window.scrollY;
+    const onScroll = () => {
       const point = document.getElementById("scroll-point");
       const road = document.getElementById("road-time-line");
 
@@ -26,7 +24,7 @@ function Page() {
         const pointHeight = point.offsetHeight;
 
         const scrollPercent = Math.min(
-          Math.max(((scrollY - pointTop) / pointHeight) * 100, 0),
+          Math.max(((window.scrollY - pointTop) / pointHeight) * 100, 0),
           100
         );
 
@@ -37,55 +35,23 @@ function Page() {
       timelines.forEach((e, i) => {
         const position = e.querySelector(".time-line-position");
         if (e.getBoundingClientRect().top <= 100) {
-          if (position && i !== 0) position.classList.add("!bg-blue-600");
+          if (position && i !== 0) position.classList.add("!bg-primary");
         } else {
-          if (position && i !== 0) position.classList.remove("!bg-blue-600");
+          if (position && i !== 0) position.classList.remove("!bg-primary");
         }
       });
-    });
-
-    const options = {
-      root: null,
-      rootMargin: "-50% 0px -50% 0px",
-      threshold: 0,
     };
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          if (entry.target === timeline3Ref.current) {
-            setActiveTimeline("timeline3");
-          } else if (entry.target === timeline2Ref.current) {
-            setActiveTimeline("timeline2");
-          }
-        } else {
-          if (
-            entry.target === timeline3Ref.current &&
-            activeTimeline === "timeline3"
-          ) {
-            setActiveTimeline("timeline2");
-          } else if (
-            entry.target === timeline2Ref.current &&
-            activeTimeline === "timeline2"
-          ) {
-            setActiveTimeline("none");
-          }
-        }
-      });
-    }, options);
-
-    if (timeline2Ref.current) observer.observe(timeline2Ref.current);
-    if (timeline3Ref.current) observer.observe(timeline3Ref.current);
-
+    window.addEventListener("scroll", onScroll);
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
     };
-  }, [activeTimeline]);
+  }, []);
 
   return (
     <div>
-      {/* ส่วนแบ็คกราวด์ */}
       <div className="relative w-full h-[960px] flex items-center justify-center overflow-hidden">
+        {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/temple.jpg"
@@ -97,27 +63,71 @@ function Page() {
           <div className="absolute bottom-0 left-0 right-0 h-[200px] bg-gradient-to-b from-transparent to-white z-10" />
         </div>
 
-        <div className="relative z-20 w-[1280px] h-[447px] px-[40px] flex flex-col gap-[10px]">
-          <div className="flex flex-col gap-[10px] text-primary items-start text-left">
-            <h1 className="text-4xl md:text-5xl font-extrabold font-title leading-none">
+        {/* Content */}
+        <div className="relative z-20 max-w-auto h-[447px] px-[40px] flex flex-col gap-[10px] justify-center items-center text-center">
+          <div className="flex flex-col gap-[10px] items-center text-center">
+            <h1 className="text-4xl text-primary md:text-5xl font-extrabold font-title leading-none">
               Invest in the Future
             </h1>
             <h2 className="text-base md:text-lg font-normal">
               of Travel in Thailand
             </h2>
           </div>
-          <div className="flex flex-col items-end">
-            <h5 className="w-[407px] font-title font-normal text-[32px] leading-[100%] text-black text-right">
-              Tech meets tradition— for a truly local travel experience in
-              Thailand.
+          <div className="flex flex-col items-center">
+            <h5 className="max-w-auto font-title font-normal text-[32px] leading-[100%] text-black text-center">
+              “combining technology with local knowledge to provide
+            </h5>
+            <h5 className="max-w-auto font-title font-normal text-[32px] leading-[100%] text-black text-center">
+              tourists with a more authentic and enhanced travel experience{" "}
+              <br />
+              in Thailand.”
             </h5>
           </div>
+        </div>
+
+        {/* Buttons at bottom of image */}
+        <div className="absolute bottom-[120px] left-0 right-0 z-20 flex justify-center gap-4">
+          <button
+            onClick={() =>
+              document
+                .getElementById("our-journey")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
+            className="flex items-center gap-2 px-6 py-2 bg-black text-white rounded-full shadow-md hover:bg-gray-900 transition"
+          >
+            <ArrowForwardIcon fontSize="small" />
+            Our Journey
+          </button>
+
+          <button
+            onClick={() =>
+              document
+                .getElementById("why-us")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
+            className="flex items-center gap-2 px-6 py-2 bg-black text-white rounded-full shadow-md hover:bg-gray-900 transition"
+          >
+            <ArrowForwardIcon fontSize="small" />
+            Why Us?
+          </button>
+
+          <button
+            onClick={() =>
+              document
+                .getElementById("join-us")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
+            className="flex items-center gap-2 px-6 py-2 bg-black text-white rounded-full shadow-md hover:bg-gray-900 transition"
+          >
+            <ArrowForwardIcon fontSize="small" />
+            Join Us
+          </button>
         </div>
       </div>
 
       {/* ส่วนกลาง - หัวข้อ */}
-      <div className="w-full bg-white flex justify-center mt-[64px] pt-[40px] pb-[40px]">
-        <div className="w-[1240px] h-[72px] font-display font-bold text-[48px] leading-[100%] tracking-normal text-center flex flex-col justify-center items-center">
+      <div id="our-journey" className="relative">
+        <div className="w-[1240px] mx-auto mt-[128px] h-[72px] font-display font-bold text-[48px] leading-[100%] tracking-normal text-center flex flex-col justify-center items-center">
           <h3>
             <span className="text-black">A </span>
             <span className="text-primary">Journey</span>
@@ -149,7 +159,7 @@ function Page() {
             <div className="w-full md:w-1/2 mt-16 md:mt-0 ml-auto text-right md:text-left md:pl-8">
               <h3 className="font-bold text-xl text-gray-900">Since 2022</h3>
               <p className="text-gray-600 mt-2">
-                We've been creating engaging,
+                {`We've been creating engaging,`}
                 <br />
                 Thailand-exclusive travel content,
                 <br />
@@ -177,7 +187,7 @@ function Page() {
             </div>
             <div
               ref={timeline2Ref}
-              className={`time-line-position w-[56px] h-[56px] bg-gray-300 rounded-full z-10 absolute left-1/2 transform -translate-x-1/2 ${activeTimeline === "timeline2" ? "bg-blue-600" : "bg-gray-300"}`}
+              className={`time-line-position w-[56px] h-[56px] bg-gray-300 rounded-full z-10 absolute left-1/2 transform -translate-x-1/2 ${activeTimeline === "timeline2" ? "bg-primary" : "bg-gray-300"}`}
             />
             <div className="hidden md:flex w-1/2" />
           </div>
@@ -187,7 +197,7 @@ function Page() {
             <div className="hidden md:flex w-1/2 justify-end pr-8" />
             <div
               ref={timeline3Ref}
-              className={`time-line-position w-[56px] h-[56px] bg-gray-300 rounded-full z-10 absolute left-1/2 transform -translate-x-1/2 ${activeTimeline === "timeline3" ? "bg-blue-600" : "bg-gray-300"}`}
+              className={`time-line-position w-[56px] h-[56px] bg-gray-300 rounded-full z-10 absolute left-1/2 transform -translate-x-1/2 ${activeTimeline === "timeline3" ? "bg-primary" : "bg-gray-300"}`}
             />
             <div className="w-full md:w-1/2 mt-16 md:mt-0 ml-auto text-right md:text-left md:pl-8">
               <h3 className="font-bold text-xl text-gray-900">
@@ -214,8 +224,8 @@ function Page() {
         {/* ฝั่งซ้าย - ข้อความ */}
         <div className="bg-gray-200 xl:h-[950px] flex flex-col justify-start items-start w-full xl:w-[733px] gap-8 px-6 py-12 xl:p-[72px]">
           <h2 className="max-w-[436px] text-black font-bold !text-[64px] leading-tight sm:leading-[1.2] xl:leading-[72px] font-title">
-            "EVERYTHING STARTS WITH <span className="text-primary">A WILL</span>
-            "
+            &quot;EVERYTHING STARTS WITH{" "}
+            <span className="text-primary">A WILL</span>&quot;
           </h2>
 
           <p className="max-w-full sm:max-w-[589px] text-base sm:text-lg font-title text-black leading-relaxed">
@@ -274,7 +284,10 @@ function Page() {
       </div>
 
       {/* พื้นที่สีฟ้า */}
-      <div className="relative mx-auto bg-primary flex flex-col gap-12 md:gap-16 pt-10 md:pt-[120px] px-4 md:px-[40px] pb-10 md:pb-[120px]">
+      <div
+        id="why-us"
+        className="relative mx-auto bg-primary flex flex-col gap-12 md:gap-16 pt-10 md:pt-[120px] px-4 md:px-[40px] pb-10 md:pb-[120px]"
+      >
         <div className="w-full max-w-[1280px] flex flex-col gap-8 md:gap-[48px] pt-10 md:pt-[80px] px-4 md:px-[40px] pb-10 md:pb-[80px] mx-auto">
           <h1 className="w-full max-w-[1240px] font-bold text-display text-white text-center mx-auto text-2xl sm:text-3xl md:text-5xl lg:text-[64px] leading-tight md:h-[82px]">
             Why Invest in Friends from Thailand?
@@ -391,8 +404,7 @@ function Page() {
         </div>
       </div>
 
-      {/* ตัวอย่างใส่รูปใหม่ใต้ฟอร์ม */}
-      <div className="relative h-[1317px]">
+      <div id="join-us" className="relative h-[1317px]">
         {/* พื้นหลังภาพ */}
         <Image
           src="/people/7.jpg"
@@ -401,10 +413,12 @@ function Page() {
           priority
           className="object-cover"
         />
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full px-6 sm:px-12 md:px-24 lg:px-40 xl:px-60 2xl:px-80 py-10 sm:py-16 lg:py-20 flex flex-col lg:flex-row items-center gap-10">
+
+        {/* เนื้อหาแบบฟอร์ม + ข้อความ */}
+        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-full px-6 sm:px-12 md:px-24 lg:px-40 xl:px-60 2xl:px-80 py-10 sm:py-16 lg:py-20 flex flex-col lg:flex-row items-start gap-10">
           {/* ด้านซ้าย: ข้อความโปรโมท */}
-          <div className="w-full lg:w-1/2 text-center lg:text-left">
-            <h2 className="font-bold text-[36px] sm:text-[48px] md:text-[64px] lg:text-[72px] xl:!text-[80px] leading-[1.1] text-primary mb-4">
+          <div className="w-full lg:w-1/2 text-left">
+            <h2 className="font-bold text-[64px] sm:text-[48px] md:text-[64px] lg:text-[72px] xl:!text-[80px] leading-[1.1] text-primary mb-4 whitespace-nowrap">
               Let’s connect
             </h2>
             <h2 className="text-black text-[20px] sm:text-[24px] md:text-[28px] lg:!text-[38px] leading-[1.3] font-bold">
