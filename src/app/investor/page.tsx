@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import InvestmentForm from "@/shared/components/InvestmentForm";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import ImageComponent from "@/shared/components/Image";
 
 function Page() {
   // ⬆️ ตัวแปรอยู่บนสุด
@@ -53,13 +53,14 @@ function Page() {
       <div className="relative w-full h-[960px] flex items-center justify-center overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <Image
-            src="/temple.jpg"
-            alt="Temple Background"
-            fill
-            priority
-            className="object-cover object-center"
-          />
+          <div className="relative w-full h-full">
+            <ImageComponent
+              src="/temple.jpg"
+              alt="Temple Background"
+              priority
+              classNames="object-cover object-center"
+            />
+          </div>
           <div className="absolute bottom-0 left-0 right-0 h-[200px] bg-gradient-to-b from-transparent to-white z-10" />
         </div>
 
@@ -253,13 +254,14 @@ function Page() {
 
         {/* ฝั่งขวา - รูปภาพ */}
         <div className="relative w-full xl:w-[467px] aspect-[3/4] xl:h-[950px] pt-[64px] px-[48px] pb-[64px] flex flex-col gap-[10px] overflow-hidden rounded-none xl:rounded-r-[40px]">
-          <Image
-            src="/people/chon.jpg"
-            alt="Contact"
-            fill
-            className="object-cover rounded-none xl:rounded-r-[40px]"
-            priority
-          />
+          <div>
+            <ImageComponent
+              src="/people/chon.jpg"
+              alt="Contact"
+              classNames="object-cover rounded-none xl:rounded-r-[40px]"
+              priority
+            />
+          </div>
           {/* ข้อความบริเวณมุมล่างซ้าย */}
           <div className="absolute bottom-[32px] left-[24px] xl:bottom-[64px] xl:left-[48px] text-white bg-opacity-50 px-3 py-2 rounded">
             <h2 className="font-bold text-[24px] xl:text-[32px] leading-[100%]">
@@ -274,13 +276,14 @@ function Page() {
 
       {/* รูปภาพใต้ฟอร์ม */}
       <div className="relative w-full aspect-[16/9] md:aspect-[21/9] xl:h-[960px] flex items-center justify-center overflow-hidden">
-        <Image
-          src="/people/temple_view.svg"
-          alt="Temple Views"
-          fill
-          priority
-          className="object-cover object-center"
-        />
+        <div>
+          <ImageComponent
+            src="/people/temple_view.svg"
+            alt="Temple Views"
+            priority
+            classNames="object-cover object-center"
+          />
+        </div>
       </div>
 
       {/* พื้นที่สีฟ้า */}
@@ -296,14 +299,15 @@ function Page() {
           <div className="flex flex-col gap-6 w-full max-w-[653px] mx-auto">
             {/* ชุดที่ 1 */}
             <div className="flex items-start gap-4 md:gap-[16px]">
-              <div className="relative" style={{ width: 60, height: 52 }}>
-                <Image
-                  src="/Market Demand.svg"
-                  alt="Investment Icon"
-                  fill
-                  className="object-contain"
-                  priority
-                />
+              <div className="relative !w-[60px] !h-[52px]">
+                <div>
+                  <ImageComponent
+                    src="/Market Demand.svg"
+                    alt="Investment Icon"
+                    classNames="object-contain"
+                    priority
+                  />
+                </div>
               </div>
               <div className="flex flex-col">
                 <h3 className="text-white font-title font-bold text-lg md:text-2xl leading-tight tracking-normal max-w-[356px]">
@@ -319,14 +323,15 @@ function Page() {
 
             {/* ชุดที่ 2 */}
             <div className="flex items-start gap-4 md:gap-[16px]">
-              <div className="relative" style={{ width: 60, height: 52 }}>
-                <Image
-                  src="/Scalable Model.svg"
-                  alt="Investment Icon"
-                  fill
-                  className="object-contain"
-                  priority
-                />
+              <div className="relative !w-[60px] !h-[52px]">
+                <div>
+                  <ImageComponent
+                    src="/Scalable Model.svg"
+                    alt="Investment Icon"
+                    classNames="object-contain"
+                    priority
+                  />
+                </div>
               </div>
               <div className="flex flex-col">
                 <h3 className="text-white font-title font-bold text-lg md:text-2xl leading-tight tracking-normal max-w-[356px]">
@@ -343,14 +348,15 @@ function Page() {
 
             {/* ชุดที่ 3 */}
             <div className="flex items-start gap-4 md:gap-[16px]">
-              <div className="relative" style={{ width: 60, height: 52 }}>
-                <Image
-                  src="/Growing Revenue.svg"
-                  alt="Investment Icon"
-                  fill
-                  className="object-contain"
-                  priority
-                />
+              <div className="relative !w-[60px] !h-[52px]">
+                <div>
+                  <ImageComponent
+                    src="/Growing Revenue.svg"
+                    alt="Investment Icon"
+                    classNames="object-contain"
+                    priority
+                  />
+                </div>
               </div>
               <div className="flex flex-col">
                 <h3 className="text-white font-title font-bold text-lg md:text-2xl leading-tight tracking-normal max-w-[401px]">
@@ -394,26 +400,27 @@ function Page() {
 
           {/* ฝั่งขวา */}
           <div className="w-full max-w-2xl p-4 relative flex flex-col gap-2 md:gap-[10px] h-[600px]">
-            <Image
-              src="/people/6.svg"
-              alt="Right Side"
-              fill
-              className="object-cover rounded-b-[20px] md:rounded-r-[20px]"
-            />
+            <div>
+              <ImageComponent
+                src="/people/6.svg"
+                alt="Right Side"
+                classNames="object-cover rounded-b-[20px] md:rounded-r-[20px]"
+              />
+            </div>
           </div>
         </div>
       </div>
 
       <div id="join-us" className="relative h-[1317px]">
         {/* พื้นหลังภาพ */}
-        <Image
-          src="/people/7.jpg"
-          alt="Temple Views"
-          fill
-          priority
-          className="object-cover"
-        />
-
+        <div>
+          <ImageComponent
+            src="/people/7.jpg"
+            alt="Temple Views"
+            priority
+            classNames="object-cover"
+          />
+        </div>
         {/* เนื้อหาแบบฟอร์ม + ข้อความ */}
         <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-full px-6 sm:px-12 md:px-24 lg:px-40 xl:px-60 2xl:px-80 py-10 sm:py-16 lg:py-20 flex flex-col lg:flex-row items-start gap-10">
           {/* ด้านซ้าย: ข้อความโปรโมท */}

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import { TextField, MenuItem, TextFieldProps } from "@mui/material";
 import ImageComponent from "@/shared/components/Image";
 
@@ -262,13 +261,14 @@ function Page() {
     <>
       {/* ✅ รูปด้านบนสุด */}
       <div className="relative w-full h-[60vh] sm:h-[70vh] md:h-[85vh] lg:h-[960px] overflow-hidden bg-gray-200">
-        <Image
+        <div className="relative w-full h-full">
+          <ImageComponent
           src="/images/local/head.png"
           alt="Top Banner"
-          fill
           priority
-          className="object-cover object-center"
+          classNames="object-cover object-center"
         />
+        </div>
         <div
           className="absolute inset-x-0 flex flex-col justify-center text-white gap-4 sm:gap-6 px-4 sm:px-10 lg:px-20"
           style={{
@@ -329,25 +329,25 @@ function Page() {
 
             {/* Images */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 md:gap-10 lg:gap-[105px] items-center justify-items-center w-full max-w-6xl">
-              <div className="w-[180px] sm:w-[160px] md:w-[200px] lg:w-[220px]">
+              <div className="relative w-[251px] h-[320px] sm:w-[160px] md:w-[200px] lg:w-[220px]">
                 <ImageComponent
                   src="/images/local/asset1.png"
                   alt="Local 1"
-                  classNames="w-full h-auto object-contain"
+                  classNames="object-contain"
                 />
               </div>
-              <div className="w-[220px] sm:w-[200px] md:w-[280px] lg:w-[340px]">
+              <div className="relative w-[404px] h-[320px] sm:w-[200px] md:w-[280px] lg:w-[340px]">
                 <ImageComponent
                   src="/images/local/asset2.png"
                   alt="Local 2"
-                  classNames="w-full h-auto object-contain"
+                  classNames="object-contain"
                 />
               </div>
-              <div className="w-[180px] sm:w-[160px] md:w-[200px] lg:w-[220px]">
+              <div className="relative w-[320px] h-[320px] sm:w-[160px] md:w-[200px] lg:w-[220px]">
                 <ImageComponent
                   src="/images/local/asset3.png"
                   alt="Local 3"
-                  classNames="w-full h-auto object-contain"
+                  classNames="object-contain"
                 />
               </div>
             </div>
@@ -357,10 +357,17 @@ function Page() {
 
       <div className="bg-white py-20 px-6 md:px-20 lg:px-40">
         <div className="relative mx-auto mb-[10px] w-fit">
-          {/* รูปเส้นใต้ข้อความ */}
-          {/* ข้อความ */}
-          <h2 className="text-4xl font-bold text-primary relative z-10 text-center">
+          {/* ข้อความหลัก */}
+          <h2 className="relative !w-[375px] !h-[80px] text-4xl font-bold text-primary z-10 text-center">
             สมัครเลย!
+            {/* กล่องซ้อนรูป */}
+            <span className="">
+              <ImageComponent
+                src="/images/local/line.svg"
+                alt="smile"
+                classNames="object-contain"
+              />
+            </span>
           </h2>
         </div>
 
@@ -368,11 +375,13 @@ function Page() {
         <p className="text-center text-[24px] font-medium mt-4 leading-relaxed mb-[64px]">
           และไม่ต้องห่วง หากคุณติดปัญหาใดๆ <br />
           ส่งใบสมัครมาก่อน เราจะช่วยคุณเอง
-          <ImageComponent
-            src="/images/local/smile.svg"
-            alt="smile"
-            classNames="inline ml-2 w-6 h-6"
-          />
+          <span className="relative inline-block w-6 h-6 align-middle ml-2">
+            <ImageComponent
+              src="/images/local/smile.svg"
+              alt="smile"
+              classNames="object-contain"
+            />
+          </span>
         </p>
 
         {/* ✅ Section 1 - ข้อมูลพื้นฐาน */}
@@ -447,13 +456,9 @@ function Page() {
             <label className="block text-gray-700 mb-4">Social Media</label>
             {socialOrder.map(({ key, label, icon }) => (
               <div key={key} className="flex items-center mb-4">
-                <Image
-                  src={icon}
-                  alt={label}
-                  width={24}
-                  height={24}
-                  className="mr-4"
-                />
+                <div className="relative mr-4 !w-[24px] !h-[24px]">
+                  <ImageComponent src={icon} alt={label} />
+                </div>
                 <TextField
                   variant="outlined"
                   fullWidth
@@ -507,13 +512,9 @@ function Page() {
               ${isSelected ? "bg-primary text-white border-primary" : "border-gray-300 text-gray-900"}
               text-left flex items-center gap-4`}
                     >
-                      <Image
-                        src={roleIcons[role]}
-                        alt={role}
-                        width={48}
-                        height={48}
-                        className="flex-shrink-0"
-                      />
+                      <div className="relative !w-[48px] !h-[48px]">
+                        <ImageComponent src={roleIcons[role]} alt={role} />
+                      </div>
                       <div className="flex flex-col justify-center">
                         <span className="font-semibold leading-tight">
                           {role}
@@ -555,13 +556,14 @@ function Page() {
         </div>
       </div>
       <div className="relative w-full h-[60vh] sm:h-[70vh] md:h-[80vh] lg:h-[90vh] xl:h-[960px] overflow-hidden bg-gray-200">
-        <Image
-          src="/images/local/9.jpg"
-          alt="Top Banner"
-          fill
-          priority
-          className="object-cover object-center"
-        />
+        <div className="relative w-full h-full">
+          <ImageComponent
+            src="/images/local/9.jpg"
+            alt="Top Banner"
+            priority
+            classNames="object-cover object-center"
+          />
+        </div>
         <div className="absolute inset-0 bg-gradient-to-b from-white/100 via-white/30 to-transparent z-10" />
       </div>
     </>
