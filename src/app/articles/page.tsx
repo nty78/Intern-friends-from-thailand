@@ -12,6 +12,8 @@ import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import { ArticleFacade } from "@/services/facade/article.facade";
 import { formatDate } from "@/utils/dateUtil";
 import { useWindowWidth } from "@/hook/useWindowWidth";
+import BlogCardSkeleton from "@/shared/components/BlogCardSkeleton";
+import HeaderSectionsSkeleton from "@/shared/components/HeaderSectionsSkeleton";
 
 type FiltersType = {
   field: string;
@@ -35,6 +37,7 @@ export default function Page() {
   const [articlePins, setArticlePins] = useState<any[]>([]);
   const [categorys, setCategorys] = useState<any[]>([]);
   const [overrideCategoryName, setOverrideCategoryName] = useState<string | null>(null);
+  const [isLoadingArticles, setIsLoadingArticles] = useState(true);
   const width = useWindowWidth();
   const isMobile = width < 768;
   const limit = 100;
@@ -76,6 +79,8 @@ export default function Page() {
       },
     },
   } as SwiperOptions;
+  const displayArticlePins = articlePins.length > 0 ? articlePins : articles.slice(0, 2);
+  const displayArticles = articlePins.length > 0 ? articles : articles.slice(2);
 
   useEffect(() => {
     _searchArticle();
@@ -94,18 +99,16 @@ export default function Page() {
   }, []);
 
   const _searchArticle = async () => {
-    const body: any = {
-      limit: limit,
-    };
+    setIsLoadingArticles(true); // เริ่มโหลด
+    const body: any = { limit };
     const res = await ArticleFacade.search(body);
     setArticles(res?.data?.data);
     setDefaultArticles(res?.data?.data);
+    setIsLoadingArticles(false); // โหลดเสร็จ
   };
 
   const _searchArticlePins = async () => {
-    const body: any = {
-      limit: limit,
-    };
+    const body: any = { limit };
     const res = await ArticleFacade.searchPin(body);
     setArticlePins(res?.data.data);
   };
@@ -135,20 +138,33 @@ export default function Page() {
   };
 
   const handleCategoryClick = (category: any) => {
+    setIsLoadingArticles(true);
     if (activeCategoryId === category.id) {
       setArticles(defaultArticles);
       setActiveCategoryId(null);
       setOverrideCategoryName(null);
+      setIsLoadingArticles(false);
     } else {
       setArticles(category.articles || []);
       setActiveCategoryId(category.id);
       setOverrideCategoryName(category.name);
+      setIsLoadingArticles(false);
     }
   };
 
   return (
-    <div>
-      <HeaderSections urls={articlePins} config={configPreview} />
+    <>
+      <div className="flex flex-col items-center py-16">
+        <h1 className="md:!text-6xl lg:!text-[88px]">Articles / Blog</h1>
+        <h5 className="!text-lg sm:!text-[28px] md:!text-[32px] !font-normal text-center">
+          Get the latest updates for your trip to Thailand
+        </h5>
+      </div>
+      {displayArticlePins && displayArticlePins.length > 0 ? (
+        <HeaderSections data={displayArticlePins} config={configPreview} />
+      ) : (
+        <HeaderSectionsSkeleton />
+      )}
       <div className="container">
         <div className="sticky top-0 z-10 bg-white py-6">
           <div className="flex items-center" ref={searchRef}>
@@ -182,29 +198,33 @@ export default function Page() {
           </div>
         </div>
         <div className="mt-8 grid lg:grid-cols-3 md:grid-cols-2 gap-4">
-          {articles.map((article, i) => (
-            <React.Fragment key={i}>
-              <BlogCard
-                href={article.slug ? `/articles/${article.slug}` : ""}
-                imageUrl={
-                  isMobile ? article?.articleCoverImage?.imageThumbnailUrls : article?.articleCoverImage?.fileUrl
-                }
-                category={overrideCategoryName ?? article?.articleCategory?.name}
-                title={article?.title}
-                date={article?.publishedAt ? formatDate(article.publishedAt, "MMM dd, yyyy") : "-"}
-              />
-              {(i + 1) % 9 === 0 && (
-                <div className="lg:col-span-3 md:col-span-2 pt-10 pb-14 last:pb-0">
-                  <Banner
-                    imageUrl="/images/test_banner.jpg"
-                    title="Who can show you around better than a local?"
-                    buttonLabel="Let’s find yours"
-                    icon={<ArrowUpRightIcon className="h-6 w-6 stroke-3" />}
-                  />
-                </div>
-              )}
-            </React.Fragment>
-          ))}
+          {isLoadingArticles ? (
+            Array.from({ length: 6 }).map((_, i) => <BlogCardSkeleton key={i} />)
+          ) : displayArticles.length === 0 ? (
+            <div className="col-span-full text-center text-gray-500 py-12">ไม่มีบทความที่จะแสดง</div>
+          ) : (
+            displayArticles.map((data, i) => (
+              <React.Fragment key={i}>
+                <BlogCard
+                  href={data.slug ? `/articles/${data.slug}` : ""}
+                  imageUrl={isMobile ? data?.coverImageMobile?.fileUrl : data?.coverImage?.fileUrl}
+                  category={overrideCategoryName ?? data?.category?.name}
+                  title={data?.title}
+                  date={data?.publishedAt ? formatDate(data.publishedAt, "MMM dd, yyyy") : "-"}
+                />
+                {(i + 1) % 9 === 0 && (
+                  <div className="lg:col-span-3 md:col-span-2 pt-10 pb-14 last:pb-0">
+                    <Banner
+                      imageUrl="/images/test_banner.jpg"
+                      title="Who can show you around better than a local?"
+                      buttonLabel="Let’s find yours"
+                      icon={<ArrowUpRightIcon className="h-6 w-6 stroke-3" />}
+                    />
+                  </div>
+                )}
+              </React.Fragment>
+            ))
+          )}
         </div>
       </div>
       <Banner
@@ -216,6 +236,6 @@ export default function Page() {
         title="Who can show you around better than a local?"
         buttonLabel="Let’s find yourss!"
       />
-    </div>
+    </>
   );
 }

@@ -10,6 +10,12 @@ import Link from "next/link";
 import { NewsFacade } from "@/services/facade/news.facade";
 import ImageComponent from "@/shared/components/Image";
 import { useWindowWidth } from "@/hook/useWindowWidth";
+import HeaderSections from "@/shared/components/HeaderSections";
+import { SwiperOptions } from "swiper/types";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import BlogCardSkeleton from "@/shared/components/BlogCardSkeleton";
+import { Skeleton } from "@mui/material";
+import HeaderSectionsSkeleton from "@/shared/components/HeaderSectionsSkeleton";
 
 type FiltersType = {
   field: string;
@@ -26,6 +32,7 @@ type CategorySearchType = {
 };
 
 export default function Page() {
+  const [isLoadingNews, setIsLoadingNews] = useState(true);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [highlightNews, setHighlightNews] = useState<any[]>([]);
   const [otherNews, setOtherNews] = useState<any[]>([]);
@@ -43,10 +50,29 @@ export default function Page() {
     { span: "col-span-1", tag: "p" },
     { span: "col-span-1", tag: "p" },
   ];
+  const configPreview = {
+    slidesPerView: 1,
+    spaceBetween: 15,
+    loop: true,
+    pagination: {
+      clickable: true,
+    },
+    navigation: true,
+    modules: [Autoplay, Pagination, Navigation],
+    lazy: {
+      loadPrevNext: true,
+    },
+    autoHeight: false,
+    autoplay: {
+      delay: 8000,
+      disableOnInteraction: false,
+    },
+  } as SwiperOptions;
 
   useEffect(() => {
     _searchNews();
     _searchCategory();
+
     const handleClickOutside = (event: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
         setIsSearchOpen(false);
@@ -59,12 +85,20 @@ export default function Page() {
   }, []);
 
   const _searchNews = async () => {
-    const body = { limit, page: 1 };
-    const res = await NewsFacade.search(body);
-    const allNews = res.data.data;
-    setHighlightNews(allNews.slice(0, 4));
-    setOtherNews(allNews.slice(4));
-    setDefaultNews(allNews.slice(4));
+    setIsLoadingNews(true);
+    try {
+      const body = { limit, page: 1 };
+      const res = await NewsFacade.search(body);
+      const allNews = res.data.data;
+      setHighlightNews(allNews.slice(0, 4));
+      setOtherNews(allNews.slice(4));
+      setDefaultNews(allNews.slice(4));
+    } catch (e) {
+      console.error(e);
+      setOtherNews([]);
+    } finally {
+      setIsLoadingNews(false);
+    }
   };
 
   const _searchCategory = async () => {
@@ -109,11 +143,20 @@ export default function Page() {
     <div>
       <div className="container">
         <div className="flex flex-col">
-          <div className="flex flex-col items-center">
-            <h1 className="!text-[88px]">News / Promotions</h1>
-            <h5 className="!font-normal">Get the latest updates for your trip to Thailand.</h5>
+          <div className="flex flex-col items-center py-16">
+            <h1 className="md:!text-6xl lg:!text-[88px]">News / Promotions</h1>
+            <h5 className="!text-lg sm:!text-[28px] md:!text-[32px] !font-normal text-center">
+              Get the latest updates for your trip to Thailand.
+            </h5>
           </div>
-          <div className="grid grid-cols-4 grid-rows-3 gap-4 h-[800px] my-16">
+          <div className="block md:hidden">
+            {highlightNews && highlightNews.length > 0 ? (
+              <HeaderSections data={highlightNews} config={configPreview} />
+            ) : (
+              <HeaderSectionsSkeleton />
+            )}
+          </div>
+          <div className="hidden md:grid grid-cols-4 grid-rows-3 gap-4 h-[800px] my-16">
             {items.map((item, idx) => {
               const data = highlightNews[idx];
               return (
@@ -122,11 +165,11 @@ export default function Page() {
                   href={`news/${data?.slug}`}
                   className={`overflow-hidden group relative ${item.span} rounded-2xl`}>
                   <ImageComponent
-                    src={isMobile ? data?.newsCoverImage?.imageThumbnailUrls : data?.newsCoverImage?.fileUrl}
+                    src={isMobile ? data?.coverImageMobile?.fileUrl : data?.coverImage?.fileUrl}
                     alt={data?.slug}
                     classNames="object-cover group-hover:scale-125 transition-all duration-500"
                   />
-                  <div className="absolute inset-0 flex flex-col items-start justify-end text-white text-left bg-black/40 p-8">
+                  <div className="absolute inset-0 flex flex-col items-start justify-end text-white text-left p-8 bg-gradient-to-t from-black/75 via-black/45 to-transparent">
                     {React.createElement(
                       item.tag,
                       { className: `${item.tag === "p" ? "body !font-bold" : "!font-bold"} line-clamp-3` },
@@ -168,34 +211,78 @@ export default function Page() {
             </div>
           </div>
         </div>
-        <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 h-">
-          {otherNews.map((otherNew, i) => (
-            <React.Fragment key={i}>
-              {isMobile ? (
-                <div>test</div>
-              ) : (
-                <BlogCard
-                  classNames="[&_>div:first-child]:h-80"
-                  href={otherNew?.slug ? `news/${otherNew?.slug}` : ""}
-                  imageUrl={isMobile ? otherNew?.newsCoverImage?.imageThumbnailUrls : otherNew?.newsCoverImage?.fileUrl}
-                  category={overrideCategoryName ?? otherNew?.newsCategory?.name}
-                  title={otherNew?.title}
-                  date={otherNew?.publishedAt ? formatDate(otherNew?.publishedAt, "MMM dd, yyyy") : "-"}
-                />
-              )}
-
-              {(i + 1) % (isMobile ? 8 : 12) === 0 && (
-                <div className="lg:col-span-4 md:col-span-3 sm:col-span-2 pt-10 pb-14 last:pb-0">
-                  <Banner
-                    imageUrl="/images/test_supBanner.jpg"
-                    title="Who can show you around better than a local?"
-                    buttonLabel="Let’s find yours"
-                    icon={<ArrowUpRightIcon className="h-8 w-8 stroke-3" />}
-                  />
+        <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {isLoadingNews ? (
+            Array.from({ length: isMobile ? 4 : 8 }).map((_, i) =>
+              isMobile ? (
+                <div className="py-4 flex space-x-4" key={i}>
+                  <div className="overflow-hidden relative aspect-[16/9] rounded-lg w-28 h-28 flex-none">
+                    <Skeleton
+                      variant="rectangular"
+                      width="100%"
+                      height="100%"
+                      className="!absolute inset-0 rounded-lg"
+                    />
+                  </div>
+                  <div className="space-y-2 grow">
+                    <Skeleton variant="rounded" width={80} height={24} />
+                    <Skeleton variant="text" width="90%" height={20} />
+                    <Skeleton variant="text" width="60%" height={16} />
+                  </div>
                 </div>
-              )}
-            </React.Fragment>
-          ))}
+              ) : (
+                <BlogCardSkeleton key={i} />
+              )
+            )
+          ) : otherNews.length === 0 ? (
+            <div className="col-span-full text-center text-gray-500 py-12">ไม่มีข่าวที่จะแสดง</div>
+          ) : (
+            otherNews.map((otherNew, i) => (
+              <React.Fragment key={i}>
+                {isMobile ? (
+                  <Link href={otherNew?.slug ? `/news/${otherNew.slug}` : ""}>
+                    <div className="py-4 flex space-x-4">
+                      <div className="overflow-hidden relative aspect-[16/9] rounded-lg w-28 h-28 flex-none">
+                        <ImageComponent
+                          src={isMobile ? otherNew?.coverImageMobile?.fileUrl : otherNew?.coverImage?.fileUrl}
+                          alt={otherNew?.title || "Related article cover image"}
+                          classNames="object-cover"
+                        />
+                      </div>
+                      <div className="space-y-2 grow">
+                        <p className="caption-2 !font-medium text-white bg-black rounded-md px-2 py-1 w-fit">
+                          {otherNew?.category?.name}
+                        </p>
+                        <p className="body !font-bold line-clamp-1">{otherNew.title}</p>
+                        <p className="caption-1 text-black/50">
+                          {otherNew?.createdAt ? formatDate(otherNew?.createdAt, "MMM dd, yyyy") : "-"}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                ) : (
+                  <BlogCard
+                    classNames="[&_>div:first-child]:h-80"
+                    href={otherNew?.slug ? `/news/${otherNew?.slug}` : ""}
+                    imageUrl={isMobile ? otherNew?.coverImageMobile?.fileUrl : otherNew?.coverImage?.fileUrl}
+                    category={overrideCategoryName ?? otherNew?.category?.name}
+                    title={otherNew?.title}
+                    date={otherNew?.publishedAt ? formatDate(otherNew?.publishedAt, "MMM dd, yyyy") : "-"}
+                  />
+                )}
+                {(i + 1) % (isMobile ? 8 : 12) === 0 && (
+                  <div className="lg:col-span-4 md:col-span-3 sm:col-span-2 pt-10 pb-14 last:pb-0">
+                    <Banner
+                      imageUrl="/images/test_supBanner.jpg"
+                      title="Who can show you around better than a local?"
+                      buttonLabel="Let’s find yours"
+                      icon={<ArrowUpRightIcon className="h-8 w-8 stroke-3" />}
+                    />
+                  </div>
+                )}
+              </React.Fragment>
+            ))
+          )}
         </div>
       </div>
       <Banner

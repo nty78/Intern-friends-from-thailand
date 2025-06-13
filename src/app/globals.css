@@ -66,30 +66,31 @@ body {
 }
 
 /* Responsive Typography (ใช้ Tailwind @apply ทำ) */
+/* Display */
 h1 {
   @apply text-[40px] sm:text-[52px] md:text-[64px] font-bold leading-tight;
 }
-
+/* Display1 */
 h2 {
   @apply text-[36px] sm:text-[48px] md:text-[56px] font-bold leading-tight;
 }
-
+/* Display2 */
 h3 {
   @apply text-[30px] sm:text-[40px] md:text-[46px] font-bold leading-tight;
 }
-
+/* Large Title */
 h4 {
   @apply text-[28px] sm:text-[34px] md:text-[38px] font-semibold leading-tight;
 }
-
+/* Title1 */
 h5 {
   @apply text-[24px] sm:text-[28px] md:text-[32px] font-semibold leading-snug;
 }
-
+/* Title2 */
 h6 {
   @apply text-[20px] sm:text-[22px] md:text-[24px] font-medium leading-snug;
 }
-
+/* Paragraph */
 p {
   @apply text-[16px] sm:text-[18px] md:text-[19px] font-normal leading-snug;
 }
