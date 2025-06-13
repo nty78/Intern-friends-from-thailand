@@ -64,9 +64,9 @@ function Header() {
         </div> */}
         </div>
       </div>
-      <div className="bg-gray-50 h-16 divide-x flex py-5 justify-center">
+      <div className="hidden md:flex bg-gray-50 h-16 divide-x py-5 justify-center">
         {Menus.map((menu, i) => (
-          <Link key={i} href={menu.href} className="body !font-bold px-6 hover:text-primary">
+          <Link key={i} href={menu.href} className="body !font-bold px-6 hover:text-primary line-clamp-1">
             {menu.label}
           </Link>
         ))}
