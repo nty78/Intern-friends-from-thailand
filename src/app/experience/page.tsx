@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { TextField, MenuItem, TextFieldProps } from "@mui/material";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import ImageComponent from "@/shared/components/Image";
 
 const RoundedTextField = (props: TextFieldProps) => (
   <TextField
@@ -76,7 +77,6 @@ function Page() {
     { key: "youtube", label: "Youtube Channel", icon: socialIcons.youtube },
     { key: "tiktok", label: "Tiktok Channel", icon: socialIcons.tiktok },
   ];
-
 
   useEffect(() => {
     const fetchProvinces = async () => {
@@ -201,13 +201,14 @@ function Page() {
       {/* รูปด้านบนสุด */}
       <div className="relative w-full h-[1269px] overflow-hidden bg-gray-200">
         {/* 🔼 รูปภาพพื้นหลัง */}
-        <Image
-          src="/images/experience/1.jpg"
-          alt="Top Banner"
-          fill
-          priority
-          className="object-cover object-center"
-        />
+        <div>
+          <ImageComponent
+            src="/images/experience/1.jpg"
+            alt="Top Banner"
+            priority
+            classNames="object-cover object-center"
+          />
+        </div>
 
         {/* 🔽 ข้อความซ้อนบนภาพ */}
         <div className="absolute inset-0 flex items-start justify-center z-20 px-4 pt-[240px] pb-[768px]">
@@ -225,14 +226,14 @@ function Page() {
 
         {/* 🔽 รูป 2.svg ซ้อนอยู่ขอบล่างของภาพพื้นหลัง */}
         <div className="absolute bottom-0 left-0 w-full z-30">
-          <Image
-            src="/images/experience/2.svg"
-            alt="Bottom Decoration"
-            width={1920}
-            height={185}
-            className="w-full h-auto"
-            priority
-          />
+          <div className="w-[1920px] h-[250px]">
+            <ImageComponent
+              src="/images/experience/2.svg"
+              alt="Bottom Decoration"
+              classNames="object-cover"
+              priority
+            />
+          </div>
         </div>
       </div>
 
@@ -282,13 +283,13 @@ function Page() {
           {/* รูปที่ 1 */}
           <div className="flex flex-col items-center">
             <div className="w-80 h-80 rounded-full overflow-hidden">
-              <Image
-                src="/images/experience/3.png"
-                alt="food experience"
-                width={320}
-                height={320}
-                className="object-cover w-full h-full"
-              />
+              <div className="relative w-[320px] h-[320px]">
+                <ImageComponent
+                  src="/images/experience/3.png"
+                  alt="food experience"
+                  classNames="object-cover w-full h-full"
+                />
+              </div>
             </div>
             <p className="mt-4 text-black">
               เดินเที่ยว เดินกินของอร่อยๆ
@@ -302,13 +303,13 @@ function Page() {
           {/* รูปที่ 2 */}
           <div className="flex flex-col items-center">
             <div className="w-80 h-80 rounded-full overflow-hidden">
-              <Image
-                src="/images/experience/4.png"
-                alt="art or sport experience"
-                width={320}
-                height={320}
-                className="object-cover w-full h-full"
-              />
+              <div className="relative w-[320px] h-[320px]">
+                <ImageComponent
+                  src="/images/experience/4.png"
+                  alt="art or sport experience"
+                  classNames="object-cover w-full h-full"
+                />
+              </div>
             </div>
             <p className="mt-4 text-black">
               แชร์ทักษะ ความชอบของคุณ
@@ -322,13 +323,13 @@ function Page() {
           {/* รูปที่ 3 */}
           <div className="flex flex-col items-center">
             <div className="w-80 h-80 rounded-full overflow-hidden">
-              <Image
-                src="/images/experience/5.png"
-                alt="transport experience"
-                width={320}
-                height={320}
-                className="object-cover w-full h-full"
-              />
+              <div className="relative w-[320px] h-[320px]">
+                <ImageComponent
+                  src="/images/experience/5.png"
+                  alt="art or sport experience"
+                  classNames="object-cover w-full h-full"
+                />
+              </div>
             </div>
             <p className="mt-4 text-black">
               ทำกิจกรรมต่างๆ เช่น ปั่นจักรยาน
@@ -357,12 +358,13 @@ function Page() {
       <div className="relative">
         {/* BG image */}
         <div className="absolute inset-0 -z-10">
-          <Image
-            src="/images/experience/6.jpg" // ✅ เปลี่ยน path ตามภาพของคุณ
-            alt="Background"
-            fill
-            className="object-cover"
-          />
+          <div>
+            <ImageComponent
+              src="/images/experience/6.jpg" // ✅ เปลี่ยน path ตามภาพของคุณ
+              alt="Background"
+              classNames="object-cover"
+            />
+          </div>
         </div>
 
         {/* Form container */}
