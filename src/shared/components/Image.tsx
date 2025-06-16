@@ -12,20 +12,21 @@ type ImageProp = {
 
 const ImageComponent: React.FC<ImageProp> = ({ src, alt, classNames = "", priority = false }) => {
   const [loading, setLoading] = useState(true);
+
   if (!src) {
     return (
-      <div className="w-full h-full bg-gray-300 flex justify-center items-center">
+      <span className="w-full h-full bg-gray-300 inline-flex justify-center items-center">
         <PhotoIcon className="h-6 w-6 text-gray-500" />
-      </div>
+      </span>
     );
   }
 
   return (
-    <>
+    <span className="relative inline-block w-full h-full">
       {loading && (
-        <div className="absolute inset-0 z-10 flex justify-center items-center bg-gray-100">
-          <CircularProgress color="primary" />
-        </div>
+        <span className="absolute inset-0 z-10 flex justify-center items-center bg-gray-100">
+          <CircularProgress color="primary" size={20} />
+        </span>
       )}
       <Image
         src={src}
@@ -33,9 +34,10 @@ const ImageComponent: React.FC<ImageProp> = ({ src, alt, classNames = "", priori
         className={classNames}
         fill
         priority={priority}
-        onLoadingComplete={() => setLoading(false)}
+        onLoad={() => setLoading(false)}
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
       />
-    </>
+    </span>
   );
 };
 
