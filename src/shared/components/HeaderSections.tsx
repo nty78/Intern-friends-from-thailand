@@ -21,7 +21,7 @@ const HeaderSections: React.FC<HeaderSectionsProps> = ({ config, data, className
       <SwiperComponent
         slides={data.map((data, i) => (
           <Link key={i} href={`/articles/${data?.slug}`}>
-            <div className="relative w-full aspect-[16/9] h-[450px] md:h-[700px] max-h-[700px]">
+            <div className="relative w-full aspect-[16/9]">
               <ImageComponent
                 src={isMobile ? data?.coverImageMobile?.fileUrl : data?.coverImage?.fileUrl}
                 alt={data?.title}

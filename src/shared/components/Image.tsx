@@ -33,7 +33,7 @@ const ImageComponent: React.FC<ImageProp> = ({ src, alt, classNames = "", priori
         className={classNames}
         fill
         priority={priority}
-        onLoadingComplete={() => setLoading(false)}
+        onLoad={() => setLoading(false)}
       />
     </>
   );

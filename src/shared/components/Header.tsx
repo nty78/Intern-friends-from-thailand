@@ -4,6 +4,7 @@ import Icons from "./Icons";
 import ImageComponent from "./Image";
 import Link from "next/link";
 import { Menus } from "@/constants/menu";
+import { usePathname } from "next/navigation";
 
 type PlatformType = {
   alt: string;
@@ -12,6 +13,7 @@ type PlatformType = {
 };
 
 function Header() {
+  const pathname = usePathname();
   const platforms: PlatformType[] = [
     { alt: "Instagram", link: "", img: "/icons/header/Instagram.svg" },
     { alt: "Youtube", link: "", img: "/icons/header/Youtube.svg" },
@@ -65,11 +67,19 @@ function Header() {
         </div>
       </div>
       <div className="hidden md:flex bg-gray-50 h-16 divide-x py-5 justify-center">
-        {Menus.map((menu, i) => (
-          <Link key={i} href={menu.href} className="body !font-bold px-6 hover:text-primary line-clamp-1">
-            {menu.label}
-          </Link>
-        ))}
+        {Menus.map((menu, i) => {
+          const isActive = pathname === menu.href;
+          return (
+            <Link
+              key={i}
+              href={menu.href}
+              className={`body px-6 line-clamp-1 hover:text-primary !font-bold ${
+                isActive ? "text-primary" : "text-black"
+              }`}>
+              {menu.label}
+            </Link>
+          );
+        })}
       </div>
     </>
   );

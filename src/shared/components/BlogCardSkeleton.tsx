@@ -1,11 +1,23 @@
-// components/BlogCardSkeleton.tsx
+import { useEffect, useState } from "react";
 import { Skeleton } from "@mui/material";
 
 const BlogCardSkeleton: React.FC = () => {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) return null;
+
   return (
     <div className="overflow-hidden group">
       <div className="overflow-hidden relative w-full aspect-[16/9] rounded-xl">
-        <Skeleton variant="rectangular" width="100%" height="100%" className="!absolute inset-0 rounded-xl" />
+        <Skeleton
+          variant="rectangular"
+          className="!absolute inset-0 rounded-xl"
+          sx={{ width: "100%", height: "100%" }}
+        />
         <div className="absolute top-4 left-4">
           <Skeleton variant="rounded" width={80} height={24} />
         </div>

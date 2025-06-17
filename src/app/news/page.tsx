@@ -16,6 +16,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import BlogCardSkeleton from "@/shared/components/BlogCardSkeleton";
 import { Skeleton } from "@mui/material";
 import HeaderSectionsSkeleton from "@/shared/components/HeaderSectionsSkeleton";
+import SwiperComponent from "@/shared/components/Swiper";
 
 type FiltersType = {
   field: string;
@@ -32,6 +33,7 @@ type CategorySearchType = {
 };
 
 export default function Page() {
+  const [hasMounted, setHasMounted] = useState(false);
   const [isLoadingNews, setIsLoadingNews] = useState(true);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [highlightNews, setHighlightNews] = useState<any[]>([]);
@@ -68,6 +70,29 @@ export default function Page() {
       disableOnInteraction: false,
     },
   } as SwiperOptions;
+
+  const configChip = {
+    slidesPerView: 10,
+    spaceBetween: 10,
+    breakpoints: {
+      640: {
+        slidesPerView: 2,
+      },
+      768: {
+        slidesPerView: 3,
+      },
+      1024: {
+        slidesPerView: 4,
+      },
+      1280: {
+        slidesPerView: 5,
+      },
+    },
+  } as SwiperOptions;
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   useEffect(() => {
     _searchNews();
@@ -139,13 +164,15 @@ export default function Page() {
     }
   };
 
+  if (!hasMounted) return null;
+
   return (
     <div>
       <div className="container">
         <div className="flex flex-col">
-          <div className="flex flex-col items-center py-16">
+          <div className="flex flex-col">
             <h1 className="md:!text-6xl lg:!text-[88px]">News / Promotions</h1>
-            <h5 className="!text-lg sm:!text-[28px] md:!text-[32px] !font-normal text-center">
+            <h5 className="!text-lg sm:!text-[28px] md:!text-[32px] !font-normal">
               Get the latest updates for your trip to Thailand.
             </h5>
           </div>
@@ -187,26 +214,32 @@ export default function Page() {
         <div className="sticky top-0 z-10 bg-white py-6">
           <div className="flex items-center" ref={searchRef}>
             {isSearchOpen === false && <h5>Lastset News</h5>}
-            <div className="flex md:hidden w-fit grow justify-end">
+            <div className="flex lg:hidden w-fit grow justify-end">
               <Search classNames="flex-none" icon={true} isOpen={isSearchOpen} setIsOpen={setIsSearchOpen} />
             </div>
           </div>
-          <div className="mt-5 lg:mt-7 flex items-center justify-between">
-            <div className="flex space-x-2 grow border-r border-gray-300">
-              {categorys.map((category, i) => (
-                <Button
-                  key={i}
-                  classNames="w-auto"
-                  label={<p className="line-clamp-1 !font-normal !text-sm">{category.name}</p>}
-                  impact={newsCategoryId === category.id ? "bold" : "outlined"}
-                  size="small"
-                  shape="pill"
-                  tone={newsCategoryId === category.id ? "primary" : "light"}
-                  onClick={() => handleCategoryClick(category)}
-                />
+          <div className="mt-5 lg:mt-10 flex items-center !space-x-4">
+            <SwiperComponent
+              className="swiper-chip"
+              config={configChip}
+              slides={categorys.map((category, i) => (
+                <div className="py-1" key={i}>
+                  <Button
+                    label={
+                      <p className={`footnote ${newsCategoryId === category.id ? "!text-white" : "!text-black"}`}>
+                        {category.name}
+                      </p>
+                    }
+                    impact={newsCategoryId === category.id ? "bold" : "outlined"}
+                    size="small"
+                    shape="pill"
+                    tone={newsCategoryId === category.id ? "primary" : "light"}
+                    onClick={() => handleCategoryClick(category)}
+                  />
+                </div>
               ))}
-            </div>
-            <div className="hidden md:block pl-4">
+            />
+            <div className="hidden lg:block grow pl-4">
               <Search classNames="flex-none" />
             </div>
           </div>
@@ -235,7 +268,7 @@ export default function Page() {
               )
             )
           ) : otherNews.length === 0 ? (
-            <div className="col-span-full text-center text-gray-500 py-12">ไม่มีข่าวที่จะแสดง</div>
+            <div className="col-span-full text-center text-gray-500 py-12 text-2xl">ไม่มีข่าวที่จะแสดง</div>
           ) : (
             otherNews.map((otherNew, i) => (
               <React.Fragment key={i}>

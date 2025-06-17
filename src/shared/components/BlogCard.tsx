@@ -23,7 +23,7 @@ const BlogCard: React.FC<BlogCardProp> = ({ imageUrl, category, title, date, cla
 
   return (
     <Link href={href} className={`overflow-hidden group ${classNames}`}>
-      <div className="overflow-hidden relative w-full aspect-[16/9] rounded-xl">
+      <div className="overflow-hidden relative w-full aspect-[3/2] rounded-xl">
         <ImageComponent
           src={imageUrl}
           alt={title || "BlogImg"}

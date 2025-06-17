@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { TextField, MenuItem, TextFieldProps } from "@mui/material";
 import ImageComponent from "@/shared/components/Image";
+import { useWindowWidth } from "@/hook/useWindowWidth";
 
 const RoundedTextField = (props: TextFieldProps) => (
   <TextField
@@ -55,6 +56,8 @@ function Page() {
   });
 
   const [provinces, setProvinces] = useState<string[]>([]);
+  const width = useWindowWidth();
+  const isMobile = width < 640;
 
   const rolesList = [
     "Professional Tour guide (ไกด์นำเที่ยว)",
@@ -259,42 +262,41 @@ function Page() {
 
   return (
     <>
-      {/* ✅ รูปด้านบนสุด */}
       <div className="relative w-full h-[60vh] sm:h-[70vh] md:h-[85vh] lg:h-[960px] overflow-hidden bg-gray-200">
+        {/* ภาพพื้นหลัง */}
         <div className="relative w-full h-full">
           <ImageComponent
-          src="/images/local/head.png"
-          alt="Top Banner"
-          priority
-          classNames="object-cover object-center"
-        />
-        </div>
-        <div
-          className="absolute inset-x-0 flex flex-col justify-center text-white gap-4 sm:gap-6 px-4 sm:px-10 lg:px-20"
-          style={{
-            top: "10%",
-            bottom: "10%",
-          }}
-        >
-          <h1 className="font-bold text-left sm:text-left text-2xl sm:text-4xl md:text-[38px] leading-tight max-w-[634px]">
-            มาเป็น Local กับเรา
-          </h1>
+            src="/images/local/head.png"
+            alt="Top Banner"
+            priority
+            classNames="object-cover object-center w-full h-full"
+          />
 
-          <p className="text-left sm:text-left">
-            <span className="block text-xl sm:text-4xl md:text-[56px] leading-tight max-w-[536px]">
+          {/* ไล่สีจากซ้ายไปขวา กว้าง 70% เท่านั้น */}
+          <div className="absolute top-0 left-0 h-full w-[70%] bg-gradient-to-r from-primary/30 via-primary/30 to-transparent z-10 pointer-events-none" />
+        </div>
+
+        {/* ข้อความ + ปุ่ม */}
+        <div className="absolute inset-x-0 inset-y-[10%] flex flex-col justify-center text-white gap-4 sm:gap-6 px-4 md:px-40 lg:px-80 z-20">
+          <h5 className="text-left sm:text-left !text-[38px] sm:text-4xl md:text-[38px] leading-tight max-w-[634px]">
+            มาเป็น Local กับเรา
+          </h5>
+
+          <h2 className="text-left sm:text-left">
+            <span className="block !text-[56px] sm:text-4xl md:text-[56px] leading-tight max-w-[600px]">
               โอกาสสร้างรายได้กว่า
             </span>
             <span className="block font-bold text-6xl sm:text-[96px] md:text-[128px] leading-[1.1] max-w-[486px]">
               ฿60,000
             </span>
-            <span className="block text-2xl sm:text-5xl md:text-[64px] leading-tight max-w-[232px]">
+            <span className="block !text-[64px] sm:text-5xl md:text-[64px] leading-tight max-w-[300px]">
               ต่อเดือน
             </span>
-          </p>
+          </h2>
 
-          <p className="text-left text-sm sm:text-lg md:text-xl leading-snug max-w-[441px]">
+          <h6 className="text-left text-2xl sm:text-lg md:text-xl leading-snug max-w-[441px]">
             ทําเป็นงานอิสระหรืองานประจํา คุณเลือกเลย!
-          </p>
+          </h6>
 
           <div className="flex justify-start">
             <button
@@ -318,14 +320,14 @@ function Page() {
             </h2>
 
             {/* Paragraph */}
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-black whitespace-pre-line leading-relaxed max-w-3xl">
+            <h6 className="text-sm sm:text-base md:text-lg lg:text-xl text-black whitespace-pre-line leading-relaxed max-w-3xl">
               ไม่ว่าคุณจะเป็นไกด์นำเที่ยวมืออาชีพ
               เพื่อนเที่ยวผู้ชอบแบ่งปันประสบการณ์{"\n"}
               ตากล้องสมัครเล่นหรือนักถ่ายภาพมืออาชีพ ล่ามช่วยแปลภาษา{"\n"}
               คนขับรถที่พร้อมพานักท่องเที่ยวเดินทาง
               เพียงแค่คุณพูดภาษาต่างประเทศได้ {"\n"}
               และอยากช่วยให้นักท่องเที่ยวประทับใจกับเมืองไทยมากขึ้น
-            </p>
+            </h6>
 
             {/* Images */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 md:gap-10 lg:gap-[105px] items-center justify-items-center w-full max-w-6xl">
@@ -336,20 +338,24 @@ function Page() {
                   classNames="object-contain"
                 />
               </div>
-              <div className="relative w-[404px] h-[320px] sm:w-[200px] md:w-[280px] lg:w-[340px]">
-                <ImageComponent
-                  src="/images/local/asset2.png"
-                  alt="Local 2"
-                  classNames="object-contain"
-                />
-              </div>
-              <div className="relative w-[320px] h-[320px] sm:w-[160px] md:w-[200px] lg:w-[220px]">
-                <ImageComponent
-                  src="/images/local/asset3.png"
-                  alt="Local 3"
-                  classNames="object-contain"
-                />
-              </div>
+              {!isMobile && (
+                <>
+                  <div className="relative w-[404px] h-[320px] sm:w-[200px] md:w-[280px] lg:w-[340px]">
+                    <ImageComponent
+                      src="/images/local/asset2.png"
+                      alt="Local 2"
+                      classNames="object-contain"
+                    />
+                  </div>
+                  <div className="relative w-[320px] h-[320px] sm:w-[160px] md:w-[200px] lg:w-[220px]">
+                    <ImageComponent
+                      src="/images/local/asset3.png"
+                      alt="Local 3"
+                      classNames="object-contain"
+                    />
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -357,22 +363,23 @@ function Page() {
 
       <div className="bg-white py-20 px-6 md:px-20 lg:px-40">
         <div className="relative mx-auto mb-[10px] w-fit">
-          {/* ข้อความหลัก */}
-          <h2 className="relative !w-[375px] !h-[80px] text-4xl font-bold text-primary z-10 text-center">
-            สมัครเลย!
-            {/* กล่องซ้อนรูป */}
-            <span className="">
-              <ImageComponent
-                src="/images/local/line.svg"
-                alt="smile"
-                classNames="object-contain"
-              />
-            </span>
-          </h2>
+          <div className="relative w-[375px] h-[80px] text-center">
+            {/* ✅ Image อยู่ "ด้านหลัง" h2 ด้วย z-0 */}
+            <ImageComponent
+              src="/images/local/line.svg"
+              alt="smile"
+              classNames="object-contain absolute inset-0 z-0"
+            />
+
+            {/* ✅ h2 อยู่ "ด้านหน้า" ด้วย z-10 */}
+            <h2 className="relative z-10 text-4xl font-bold text-primary">
+              สมัครเลย!
+            </h2>
+          </div>
         </div>
 
         {/* ก้อนที่ 2: ข้อความเพิ่มเติม */}
-        <p className="text-center text-[24px] font-medium mt-4 leading-relaxed mb-[64px]">
+        <h5 className="text-center text-[24px] font-medium mt-4 leading-relaxed mb-[64px]">
           และไม่ต้องห่วง หากคุณติดปัญหาใดๆ <br />
           ส่งใบสมัครมาก่อน เราจะช่วยคุณเอง
           <span className="relative inline-block w-6 h-6 align-middle ml-2">
@@ -382,7 +389,7 @@ function Page() {
               classNames="object-contain"
             />
           </span>
-        </p>
+        </h5>
 
         {/* ✅ Section 1 - ข้อมูลพื้นฐาน */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -492,9 +499,9 @@ function Page() {
           </div>
 
           <div>
-            <label className="w-full max-w-[824px] text-xl sm:text-2xl md:text-[24px] text-black mt-16 mb-4 text-center font-medium mx-auto block">
+            <h6 className="w-full max-w-[824px] md:text-[24px] text-black mt-16 mb-4 text-center font-medium mx-auto block">
               เลือกประเภท Local ที่คุณถนัด (เลือกได้มากกว่า 1 ประเภท)
-            </label>
+            </h6>
 
             <div className="flex flex-col items-center gap-6 w-full">
               {" "}
@@ -512,7 +519,7 @@ function Page() {
               ${isSelected ? "bg-primary text-white border-primary" : "border-gray-300 text-gray-900"}
               text-left flex items-center gap-4`}
                     >
-                      <div className="relative !w-[48px] !h-[48px]">
+                      <div className="relative w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 shrink-0">
                         <ImageComponent src={roleIcons[role]} alt={role} />
                       </div>
                       <div className="flex flex-col justify-center">

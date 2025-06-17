@@ -218,9 +218,9 @@ function Page() {
               <br />
               กับ Friends from Thailand
             </h1>
-            <p className="!text-[32px] sm:text-4xl md:text-[56px] leading-snug mt-6">
+            <h5 className="sm:text-4xl md:text-[56px] leading-snug mt-6">
               Host Your Experience with Friends From Thailand
-            </p>
+            </h5>
           </div>
         </div>
 
@@ -243,12 +243,12 @@ function Page() {
             โอกาสสร้างรายได้กว่า
           </h2>
           <p className="!text-[128px] text-primary leading-none">฿60,000</p>
-          <p className="!text-[64px] text-primary">ต่อเดือน</p>
+          <h1 className="!text-[64px] text-primary">ต่อเดือน</h1>
         </div>
 
-        <p className="mt-4 text-2xl text-gray-700">
+        <h6 className="mt-4 text-2xl text-gray-700">
           (ขึ้นอยู่กับความสามารถในการรับงาน จํานวนรอบ และ ประเภทบริการ)
-        </p>
+        </h6>
 
         <div className="flex justify-center">
           <button
@@ -266,93 +266,89 @@ function Page() {
         className="bg-white py-20 px-4 text-center"
       >
         {/* 🔵 หัวข้อหลัก */}
-        <h2 className="!text-[64px] sm:text-5xl font-bold">
+        <h1 className="!text-[64px] sm:text-5xl font-bold">
           <span className="text-blue-600">Experience</span> คืออะไร?
-        </h2>
-        <p className="mt-4 text-black max-w-2xl mx-auto text-2xl sm:text-xl">
+        </h1>
+        <h6 className="mt-4 text-black max-w-3xl mx-auto">
           Experience คือ ประสบการณ์ที่แตกต่างจากโปรแกรมเที่ยวทั่วไป
           <br />
           เป็นสิ่งที่คุณสามารถออกแบบได้เองจากสิ่งที่คุณชอบ
           <br />
-          เพื่อให้นักท่องเที่ยวได้สัมผัสประสบการณ์ในการมาเที่ยวเมืองไทยได้ดีขึ้น
-          เช่น...
-        </p>
+          เพื่อให้นักท่องเที่ยวได้สัมผัสประสบการณ์ในการมาเที่ยวเมืองไทยได้ดีขึ้นเช่น...
+        </h6>
 
         {/* 🔵 รูปและคำอธิบาย 3 คอลัมน์ */}
-        <div className="mt-[124px] grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {/* รูปที่ 1 */}
-          <div className="flex flex-col items-center">
-            <div className="w-80 h-80 rounded-full overflow-hidden">
-              <div className="relative w-[320px] h-[320px]">
-                <ImageComponent
-                  src="/images/experience/3.png"
-                  alt="food experience"
-                  classNames="object-cover w-full h-full"
-                />
+        <div className="mt-[124px] grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto px-4">
+          {[
+            {
+              src: "/images/experience/3.png",
+              alt: "food experience",
+              text: (
+                <>
+                  เดินเที่ยว เดินกินของอร่อยๆ
+                  <br />
+                  ในย่านคุณชอบ ผ่านประสบการณ์
+                  <br />
+                  ผ่านมุมมองในแบบของคุณ
+                </>
+              ),
+            },
+            {
+              src: "/images/experience/4.png",
+              alt: "art or sport experience",
+              text: (
+                <>
+                  แชร์ทักษะ ความชอบของคุณ
+                  <br />
+                  เช่น การทำอาหาร งานศิลปะ หรือ
+                  <br />
+                  งานเต้น เพลงพราวเสน่ห์ไทย
+                </>
+              ),
+            },
+            {
+              src: "/images/experience/5.png",
+              alt: "activity experience",
+              text: (
+                <>
+                  ทำกิจกรรมต่างๆ เช่น ปั่นจักรยาน
+                  <br />
+                  ล่องเรือ บวช หรือ แม้แต่เที่ยวกลางคืน
+                </>
+              ),
+            },
+          ].map((item, index) => (
+            <div key={index} className="flex flex-col items-center text-center">
+              <div className="w-44 h-44 sm:w-56 sm:h-56 lg:w-64 lg:h-64 rounded-full overflow-hidden flex-shrink-0">
+                <div className="relative w-full h-full">
+                  <ImageComponent
+                    src={item.src}
+                    alt={item.alt}
+                    classNames="object-cover w-full h-full"
+                  />
+                </div>
               </div>
+              <p className="mt-4 text-black max-w-xs sm:max-w-sm">
+                {item.text}
+              </p>
             </div>
-            <p className="mt-4 text-black">
-              เดินเที่ยว เดินกินของอร่อยๆ
-              <br />
-              ในย่านคุณชอบ ผ่านประสบการณ์
-              <br />
-              ผ่านมุมมองในแบบของคุณ
-            </p>
-          </div>
-
-          {/* รูปที่ 2 */}
-          <div className="flex flex-col items-center">
-            <div className="w-80 h-80 rounded-full overflow-hidden">
-              <div className="relative w-[320px] h-[320px]">
-                <ImageComponent
-                  src="/images/experience/4.png"
-                  alt="art or sport experience"
-                  classNames="object-cover w-full h-full"
-                />
-              </div>
-            </div>
-            <p className="mt-4 text-black">
-              แชร์ทักษะ ความชอบของคุณ
-              <br />
-              เช่น การทำอาหาร งานศิลปะ หรือ
-              <br />
-              งานเต้น เพลงพราวเสน่ห์ไทย
-            </p>
-          </div>
-
-          {/* รูปที่ 3 */}
-          <div className="flex flex-col items-center">
-            <div className="w-80 h-80 rounded-full overflow-hidden">
-              <div className="relative w-[320px] h-[320px]">
-                <ImageComponent
-                  src="/images/experience/5.png"
-                  alt="art or sport experience"
-                  classNames="object-cover w-full h-full"
-                />
-              </div>
-            </div>
-            <p className="mt-4 text-black">
-              ทำกิจกรรมต่างๆ เช่น ปั่นจักรยาน
-              <br />
-              ล่องเรือ บวช หรือ แม้แต่เที่ยวกลางคืน
-            </p>
-          </div>
+          ))}
         </div>
 
         {/* 🔵 ข้อความปิดท้าย */}
-        <p className="!mt-[104px] !mb-[186px] !text-[32px] sm:text-xl text-black font-medium">
+        <h5 className="!mt-[104px] !mb-[186px] !text-[32px] sm:text-xl text-black font-medium">
           ไม่ว่าคุณจะอยู่ที่ไหน ทำอาชีพอะไร หรือมีความชอบแบบไหน
           <br />
           <span className="text-blue-600 font-bold">
             ถ้าคุณสื่อสารภาษาต่างประเทศได้ อยากเล่าเรื่อง
             <br />
             และแบ่งปันสิ่งที่คุณรักให้กับนักท่องเที่ยวจากทั่วโลก
+            <br />
+            พร้อมสร้างรายได้ไปในการเฉพาะของคุณ
           </span>
           <br />
-          พร้อมสร้างรายได้ไปในการเฉพาะของคุณ
-          <br />
           ติดต่อเรา แล้วมาเปิดประสบการณ์ใหม่ไปด้วยกัน!
-        </p>
+        </h5>
       </section>
 
       <div className="relative">
@@ -371,20 +367,30 @@ function Page() {
         <div className="py-20 px-6 md:px-20 lg:px-40">
           {/* Heading */}
           <div className="relative mx-auto mb-[10px] w-fit">
-            <h2 className="text-4xl font-bold text-primary relative z-10 text-center">
+          <div className="relative w-[375px] h-[80px] text-center">
+            {/* ✅ Image อยู่ "ด้านหลัง" h2 ด้วย z-0 */}
+            <ImageComponent
+              src="/images/local/line.svg"
+              alt="smile"
+              classNames="object-contain absolute inset-0 z-0"
+            />
+
+            {/* ✅ h2 อยู่ "ด้านหน้า" ด้วย z-10 */}
+            <h2 className="relative z-10 text-4xl font-bold text-primary">
               สมัครเลย!
             </h2>
           </div>
+        </div>
 
-          <p className="text-center text-[24px] font-medium mt-4 leading-relaxed mb-[64px]">
+          <h6 className="text-center text-[24px] font-medium mt-4 leading-relaxed mb-[64px]">
             และไม่ต้องห่วง หากคุณติดปัญหาใดๆ ส่งใบสมัครมาก่อน เราจะช่วยคุณเอง
-          </p>
+          </h6>
 
           {/* Section ข้อมูลพื้นฐาน */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7 max-w-4xl mx-auto mb-12">
             <div>
               <label className="block mb-2 font-medium">
-                ชื่อ <span className="text-primary">*</span>
+                ชื่อ 
               </label>
               <RoundedTextField
                 placeholder="ชื่อ"
@@ -396,7 +402,7 @@ function Page() {
             </div>
             <div>
               <label className="block mb-2 font-medium">
-                นามสกุล <span className="text-primary">*</span>
+                นามสกุล
               </label>
               <RoundedTextField
                 placeholder="นามสกุล"
@@ -408,7 +414,7 @@ function Page() {
             </div>
             <div>
               <label className="block mb-2 font-medium">
-                หมายเลขโทรศัพท์ <span className="text-primary">*</span>
+                หมายเลขโทรศัพท์
               </label>
               <RoundedTextField
                 placeholder="หมายเลขโทรศัพท์"
@@ -420,7 +426,7 @@ function Page() {
             </div>
             <div>
               <label className="block mb-2 font-medium">
-                จังหวัด <span className="text-primary">*</span>
+                จังหวัด
               </label>
               <RoundedTextField
                 select
@@ -443,9 +449,9 @@ function Page() {
           {/* Section Social */}
           <div className="max-w-4xl mx-auto space-y-6 mb-12">
             <div>
-              <label className="block mb-2 font-medium">อีเมล</label>
+              <label className="block mb-2 font-medium">Email</label>
               <RoundedTextField
-                placeholder="อีเมล"
+                placeholder="Email"
                 value={form.email}
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, email: e.target.value }))

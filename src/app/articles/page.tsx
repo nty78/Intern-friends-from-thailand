@@ -42,6 +42,8 @@ export default function Page() {
   const isMobile = width < 768;
   const limit = 100;
   const searchRef = useRef<HTMLDivElement>(null);
+  const displayArticlePins = articlePins.length === 0 ? defaultArticles.slice(0, 2) : articlePins;
+  const displayArticles = activeCategoryId ? articles : articlePins.length === 0 ? defaultArticles.slice(2) : articles;
   const configPreview = {
     slidesPerView: 1,
     spaceBetween: 15,
@@ -79,8 +81,6 @@ export default function Page() {
       },
     },
   } as SwiperOptions;
-  const displayArticlePins = articlePins.length > 0 ? articlePins : articles.slice(0, 2);
-  const displayArticles = articlePins.length > 0 ? articles : articles.slice(2);
 
   useEffect(() => {
     _searchArticle();
@@ -139,24 +139,27 @@ export default function Page() {
 
   const handleCategoryClick = (category: any) => {
     setIsLoadingArticles(true);
+
     if (activeCategoryId === category.id) {
+      // ยกเลิกการเลือก
       setArticles(defaultArticles);
       setActiveCategoryId(null);
       setOverrideCategoryName(null);
-      setIsLoadingArticles(false);
     } else {
+      // เลือกหมวดหมู่ใหม่
       setArticles(category.articles || []);
       setActiveCategoryId(category.id);
       setOverrideCategoryName(category.name);
-      setIsLoadingArticles(false);
     }
+
+    setIsLoadingArticles(false);
   };
 
   return (
     <>
-      <div className="flex flex-col items-center py-16">
+      <div className="flex flex-col py-16 px-10">
         <h1 className="md:!text-6xl lg:!text-[88px]">Articles / Blog</h1>
-        <h5 className="!text-lg sm:!text-[28px] md:!text-[32px] !font-normal text-center">
+        <h5 className="!text-lg sm:!text-[28px] md:!text-[32px] !font-normal">
           Get the latest updates for your trip to Thailand
         </h5>
       </div>
@@ -180,8 +183,11 @@ export default function Page() {
               slides={categorys.map((category, i) => (
                 <div className="py-1" key={i}>
                   <Button
-                    classNames={`max-w-31`}
-                    label={<p className="footnote line-clamp-1 text-black">{category.name}</p>}
+                    label={
+                      <p className={`footnote ${activeCategoryId === category.id ? "!text-white" : "!text-black"}`}>
+                        {category.name}
+                      </p>
+                    }
                     impact={activeCategoryId === category.id ? "bold" : "outlined"}
                     size="small"
                     shape="pill"
@@ -201,7 +207,7 @@ export default function Page() {
           {isLoadingArticles ? (
             Array.from({ length: 6 }).map((_, i) => <BlogCardSkeleton key={i} />)
           ) : displayArticles.length === 0 ? (
-            <div className="col-span-full text-center text-gray-500 py-12">ไม่มีบทความที่จะแสดง</div>
+            <div className="col-span-full text-center text-gray-500 py-12 text-2xl">ไม่มีบทความที่จะแสดง</div>
           ) : (
             displayArticles.map((data, i) => (
               <React.Fragment key={i}>
