@@ -34,7 +34,7 @@
   --spacing-headre-5: 1.5;
   --spacing-headre-6: 1.5;
 
-  --font-display: "aktiv-grotesk";
+  --font-display: "aktiv-grotesk", "Noto Sans Thai", "Sarabun", sans-serif;
 }
 
 @theme {
@@ -55,14 +55,15 @@ h2,
 h3,
 h4,
 h5,
-h6 {
-  font-family: var(--font-display), sans-serif;
+h6,
+p {
+  font-family: var(--font-display);
   font-weight: inherit;
   line-height: inherit;
 }
 
 body {
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-display);
 }
 
 /* Responsive Typography (ใช้ Tailwind @apply ทำ) */
@@ -163,6 +164,7 @@ p {
   [&_.swiper-button-next:after]:!text-base
   [&_.swiper-button-prev]:!top-[calc(50%_-_-14px)]
   [&_.swiper-button-next]:!top-[calc(50%_-_-14px)]
+  [&_.swiper-wrapper]:px-2
   after:content-['']
   /* after:absolute */
   
