@@ -16,7 +16,7 @@ export const MenuFooter: MenuFooterType[] = [
       { label: "City", href: "/city" },
       { label: "Find Local", href: "/find-local" },
       { label: "Experience", href: "/experience" },
-      { label: "E-Guide", href: "/e-guide" },
+      { label: "E-Guide", href: "/e_guide" },
       { label: "Articles", href: "/articles" },
       { label: "News Update", href: "/news" },
     ],
@@ -35,12 +35,13 @@ export const MenuFooter: MenuFooterType[] = [
       { label: "สมัคร Experience", href: "/experience" },
       { label: "Become part of Grobal", href: "/become-part-of-grobal" },
       { label: "สมัครงานกับเรา", href: "/register" },
+      { label: "Work with us", href: "/work_us" },
     ],
   },
   {
     head: "Company",
     items: [
-      { label: "About us", href: "/about-us" },
+      { label: "About us", href: "/about" },
       { label: "Investors", href: "/investor" },
       { label: "Support and Donation", href: "/support-and-donation" },
       { label: "Contact us", href: "/contact-us" },

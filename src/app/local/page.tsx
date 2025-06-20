@@ -363,16 +363,14 @@ function Page() {
 
       <div className="bg-white py-20 px-6 md:px-20 lg:px-40">
         <div className="relative mx-auto mb-[10px] w-fit">
-          <div className="relative w-[375px] h-[80px] text-center">
-            {/* ✅ Image อยู่ "ด้านหลัง" h2 ด้วย z-0 */}
+          <div className="relative inline-block text-center py-4 px-6">
             <ImageComponent
               src="/images/local/line.svg"
               alt="smile"
-              classNames="object-contain absolute inset-0 z-0"
+              classNames="object-contain absolute inset-0 z-0 w-full h-full"
             />
 
-            {/* ✅ h2 อยู่ "ด้านหน้า" ด้วย z-10 */}
-            <h2 className="relative z-10 text-4xl font-bold text-primary">
+            <h2 className="relative z-10 text-4xl sm:text-3xl xs:text-2xl font-bold text-primary">
               สมัครเลย!
             </h2>
           </div>

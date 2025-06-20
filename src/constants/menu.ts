@@ -9,7 +9,7 @@ export const Menus: MenuType[] = [
     { label: "City", href: '/city' },
     { label: "Find Local", href: '/find-local' },
     { label: "Experience", href: '/experience' },
-    { label: "E-Guide", href: '/e-guide' },
+    { label: "E-Guide", href: '/e_guide' },
     { label: "Article", href: '/articles' },
     { label: "News", href: '/news' },
     { label: "About", href: '/about-us' },
